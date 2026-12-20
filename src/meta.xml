@@ -2,7 +2,7 @@
     <!-- Unique mod id. Mods with the same id count as versions of one mod. -->
     <id>wot-camo-panel</id>
     <!-- Compared character by character, so keep segments zero-padded. -->
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <name>WoT Camo Panel</name>
     <description>Spotting ranges (standing and moving, in the open and behind 25/50/80% bush) and unspotted kill range for the tank you drive, in the garage and in battle. Based on iyouxin's Spotting Calculator V5.
 
