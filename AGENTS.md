@@ -1,8 +1,8 @@
 # WoT Camo Panel
 
 Ayman's World of Tanks mod (`wot-camo-panel`): a panel for the tank being
-played with its spotting ranges and unspotted kill range. A personal tool,
-not a business project. Read `README.md` for build, install and how it
+played with its spotting ranges and unspotted kill range. A public mod
+released on GitHub, not a business project. Read `README.md` for build, install and how it
 works, and `docs/calculations.md` for the formulas (they must keep matching
 iyouxin's Spotting Calculator V5).
 

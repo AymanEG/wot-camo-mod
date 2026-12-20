@@ -4,7 +4,7 @@
     <!-- Compared character by character, so keep segments zero-padded. -->
     <version>0.1.0</version>
     <name>WoT Camo Panel</name>
-    <description>Shows the name and camo values of the tank you are driving on the battle screen.
+    <description>Spotting ranges (standing and moving, in the open and behind 25/50/80% bush) and unspotted kill range for the tank you drive, in the garage and in battle. Based on iyouxin's Spotting Calculator V5.
 
 Needs OpenWG Gameface (net.openwg.gameface).</description>
 </root>

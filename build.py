@@ -4,6 +4,9 @@
     tools\\python27\\python.exe build.py            build dist/<id>_<version>.wotmod
     tools\\python27\\python.exe build.py --install  build, then copy into the game
 
+The game folder is C:\\Games\\World_of_Tanks_EU unless the WOT_GAME
+environment variable names another one.
+
 Must run under Python 2.7: the game loads .pyc files and bytecode is tied to
 the Python version. The .wotmod is a ZIP with no compression (WoT rejects
 compressed ones) holding meta.xml and res/, with .py compiled to .pyc.
@@ -20,7 +23,7 @@ import py_compile
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 DIST = os.path.join(ROOT, 'dist')
-GAME = r'C:\Games\World_of_Tanks_EU'
+GAME = os.environ.get('WOT_GAME', r'C:\Games\World_of_Tanks_EU')
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)
 
 
