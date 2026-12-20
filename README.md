@@ -21,18 +21,34 @@ marks-of-excellence box.
 
 ## Download and install
 
-1. Install the required mod first: **OpenWG Gameface**
-   (`net.openwg.gameface`). Aslain's modpack includes it, and most other
-   modpacks do too.
-2. Download `wot-camo-panel_<version>.wotmod` from the
-   [latest release](https://github.com/AymanEG/wot-camo-mod/releases/latest).
-3. Close the game. Copy the file into your game's
+1. **Install the required mod first: OpenWG Gameface**
+   (`net.openwg.gameface`). If you use Aslain's modpack you already have
+   it. Otherwise get it from https://gitlab.com/openwg/wot.gameface/-/releases
+   and install it the same way as below.
+2. **Download** `wot-camo-panel_<version>.wotmod` from the
+   [latest release](https://github.com/AymanEG/wot-camo-mod/releases/latest)
+   (under "Assets").
+3. **Find your game folder.** In the Wargaming Game Center: click the gear
+   next to the Play button, then "Show in folder". It is often
+   `C:\Games\World_of_Tanks_EU` (EU) or `C:\Games\World_of_Tanks` (other
+   regions).
+4. **Close the game**, then copy the `.wotmod` file into the game folder's
    `mods\<game version>\` folder, for example
-   `C:\Games\World_of_Tanks_EU\mods\2.4.2.2\`.
-4. Start the game. The panel appears in the garage, under the MoE box.
+   `C:\Games\World_of_Tanks_EU\mods\2.4.2.2\`. The `<game version>` folder
+   is the one with the highest number in `mods\`; if `mods\` has no such
+   folder yet, the game version is in the game folder's `version.xml`
+   (`v.2.4.2.2 ...`), so create a folder with that name.
+   Do not unzip the file: the game loads `.wotmod` files as they are.
+5. **Start the game.** The panel appears in the garage, under the MoE box.
+   Hold Ctrl and drag it to move it.
 
-Built and tested on the EU client 2.4.2.2. After a game update, copy the
-file into the new `mods\<game version>\` folder.
+To **remove** it, delete the `.wotmod` file from `mods\<game version>\`
+(and, to forget its saved positions and camo values,
+`mods\configs\wot-camo-panel\`).
+
+Built and tested on the EU client 2.4.2.2. **After a game update** the game
+uses a new `mods\<game version>\` folder: copy the file into it again (and
+check here for a newer release).
 
 ## The panel
 
