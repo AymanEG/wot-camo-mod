@@ -217,3 +217,13 @@ Calculator V5 spreadsheet, which this mod is based on: made by Infra /
 Kaleopan for iyouxin
 (https://www.twitch.tv/iyouxin), with testing by Bishox and research on
 camo after firing by DarkNinja_, as credited in the spreadsheet.
+
+The garage widget and the battle window are adapted from
+[14th_ua's MoE Calculator](https://github.com/drizzer14/moe-calculator).
+
+## License
+
+Use it, download it, change it, share it: just credit
+[AymanEG](https://github.com/AymanEG). The parts adapted from 14th_ua's MoE
+Calculator keep that mod's terms: credit 14th_ua with a link, and don't sell
+it. Details in [LICENSE.md](LICENSE.md).
