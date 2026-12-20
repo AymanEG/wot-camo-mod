@@ -19,16 +19,20 @@
     background: url("file:///C:/Games/World_of_Tanks_EU/screenshots/shot_004.jpg") 0 0 / 1920px 1080px no-repeat;
     transform-origin: 0 0;
   }
+  /* ?ground=bright: worst case for a see-through panel, pale sand. */
+  #bright { display: none; position: absolute; left: 1150px; top: 655px; width: 330px; height: 290px; background: #b9ad8c; }
   /* DEFAULT_POSITIONS[BATTLE]: x 1185, y 676 */
   #frame { position: absolute; left: 1185px; top: 676px; width: 256px; height: 256px; border: 0; background: transparent; }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="bright"></div>
   <iframe id="frame" allowtransparency="true"
     src="../src/res/gui/gameface/mods/wot-camo-panel/camoPanel/camoPanel.html"></iframe>
 </div>
 <script>
+  if (location.search.indexOf("ground=bright") >= 0) document.getElementById("bright").style.display = "block";
   // Garage scene: other backdrop, and the garage default window position
   // (DEFAULT_POSITIONS[GARAGE] in mod_wot_camo_panel.py: x 1112, y 268).
   var garage = location.search.indexOf("scene=garage") >= 0;
@@ -58,6 +62,8 @@
   if (variant) frame.src = "variants/v" + variant + ".html";
   frame.addEventListener("load", function () {
     var doc = frame.contentDocument;
+    // The garage page has no battle look.
+    if (garage && doc.getElementById("wcp-panel")) doc.getElementById("wcp-panel").classList.remove("wcp-battle");
     // Gameface at interface scale 1: 1rem = 1px.
     var style = doc.createElement("style");
     // The game registers these font families itself; the preview loads the

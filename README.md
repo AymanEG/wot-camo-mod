@@ -159,7 +159,7 @@ git-ignored). Output goes to `preview\out\`.
 | `src/res/scripts/client/gui/mods/mod_wot_camo_panel.py` | Python: reads the tank, injects the garage panel, opens the battle window, settings |
 | `src/res/scripts/client/wot_camo_panel/calc.py` | the formulas, as pure functions (tested in `tests/test_calc.py`) |
 | `src/res/gui/gen_resources/wot-camo-panel.json` | registers the battle view `R.mods.wot_camo_panel.views.CamoPanelView` |
-| `src/res/gui/gameface/mods/wot-camo-panel/camoPanel/` | the panel UI: `render.js` (markup, fills the panel), `camoPanel.css` (look, scoped under `.wcp`), `camoGarage.js`/`.css` (garage widget), `camoPanel.html`/`.js` (battle view) |
+| `src/res/gui/gameface/mods/wot-camo-panel/camoPanel/` | the panel UI: `render.js` (markup, fills the panel), `camoPanel.css` (garage look and shared layout, scoped under `.wcp`), `camoBattle.css` (battle look: the thin frame), `camoGarage.js`/`.css` (garage widget), `camoPanel.html`/`.js` (battle view) |
 | `build.py` | compiles and packs the .wotmod |
 | `docs/calculations.md` | the formulas and how they are applied |
 | `preview/` | the design preview |

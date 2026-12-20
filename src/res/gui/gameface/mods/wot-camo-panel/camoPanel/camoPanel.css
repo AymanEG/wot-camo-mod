@@ -30,6 +30,11 @@
     display: none;
 }
 
+/* Frame, glow and divider of the battle look (camoBattle.css). */
+.wcp .wcp-battle-only {
+    display: none;
+}
+
 /* Tank values switched off in the settings: no footer, so close the box. */
 .wcp.wcp-compact {
     padding-bottom: 4rem;
@@ -79,8 +84,10 @@
 }
 
 .wcp .wcp-t .wcp-c {
+    /* Flex, not text-align: the game left-aligned these with text-align. */
+    display: flex;
+    justify-content: flex-end;
     width: 52rem;
-    text-align: right;
 }
 
 .wcp .wcp-t.wcp-colhead {

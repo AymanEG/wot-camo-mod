@@ -1,0 +1,171 @@
+/* WoT Camo Panel, battle look. Loaded after camoPanel.css, in the battle
+   window only, so the garage box keeps its own look.
+
+   Matches the marks-of-excellence box as it looks in battle: no fill, only a
+   soft dark glow in the middle that fades out at the sides, inside a thin
+   broken frame (1px lines and 2px corner brackets in 30% white, 2px gaps,
+   a T-shaped tick on each side level with the divider). The frame is drawn
+   here in CSS, from measurements; none of that mod's artwork is used. */
+.wcp.wcp-battle {
+    width: 191rem;
+    padding: 7rem 12rem 7rem 12rem;
+    background-color: transparent;
+    text-shadow: 0 0 3rem #000000, 0 1rem 2rem #000000;
+}
+
+.wcp.wcp-battle .wcp-battle-only {
+    display: block;
+    pointer-events: none;
+}
+
+/* Text above the glow. */
+.wcp.wcp-battle .wcp-row {
+    position: relative;
+}
+
+.wcp.wcp-battle .wcp-glow {
+    position: absolute;
+    left: -10rem;
+    right: -10rem;
+    top: -4rem;
+    bottom: -10rem;
+    background-image: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.16) 75%, rgba(0, 0, 0, 0) 100%);
+}
+
+.wcp.wcp-battle .wcp-frame {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.wcp.wcp-battle .wcp-frame div,
+.wcp.wcp-battle .wcp-divider div {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.wcp.wcp-battle .wcp-edge-t,
+.wcp.wcp-battle .wcp-edge-b {
+    left: 12rem;
+    right: 12rem;
+    height: 1rem;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.wcp.wcp-battle .wcp-edge-l,
+.wcp.wcp-battle .wcp-edge-r {
+    top: 12rem;
+    bottom: 12rem;
+    width: 1rem;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.wcp.wcp-battle .wcp-edge-t { top: 0; }
+.wcp.wcp-battle .wcp-edge-b { bottom: 0; }
+.wcp.wcp-battle .wcp-edge-l { left: 0; }
+.wcp.wcp-battle .wcp-edge-r { right: 0; }
+
+.wcp.wcp-battle .wcp-corner-tl,
+.wcp.wcp-battle .wcp-corner-tr,
+.wcp.wcp-battle .wcp-corner-bl,
+.wcp.wcp-battle .wcp-corner-br {
+    width: 10rem;
+    height: 10rem;
+    border: 0 solid rgba(255, 255, 255, 0.3);
+}
+
+.wcp.wcp-battle .wcp-corner-tl {
+    left: 0;
+    top: 0;
+    border-left-width: 2rem;
+    border-top-width: 2rem;
+    border-top-left-radius: 5rem;
+}
+
+.wcp.wcp-battle .wcp-corner-tr {
+    right: 0;
+    top: 0;
+    border-right-width: 2rem;
+    border-top-width: 2rem;
+    border-top-right-radius: 5rem;
+}
+
+.wcp.wcp-battle .wcp-corner-bl {
+    left: 0;
+    bottom: 0;
+    border-left-width: 2rem;
+    border-bottom-width: 2rem;
+    border-bottom-left-radius: 5rem;
+}
+
+.wcp.wcp-battle .wcp-corner-br {
+    right: 0;
+    bottom: 0;
+    border-right-width: 2rem;
+    border-bottom-width: 2rem;
+    border-bottom-right-radius: 5rem;
+}
+
+/* Divider above the unspotted kill range, out to the frame's sides. */
+.wcp.wcp-battle .wcp-divider {
+    position: relative;
+    height: 18rem;
+    margin: -2rem -12rem -5rem -12rem;
+}
+
+.wcp.wcp-battle .wcp-divider div {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.wcp.wcp-battle .wcp-tick-l,
+.wcp.wcp-battle .wcp-tick-r {
+    top: 0;
+    width: 2rem;
+    height: 18rem;
+}
+
+.wcp.wcp-battle .wcp-stub-l,
+.wcp.wcp-battle .wcp-stub-r {
+    top: 8rem;
+    width: 8rem;
+    height: 2rem;
+}
+
+.wcp.wcp-battle .wcp-tick-l { left: 0; }
+.wcp.wcp-battle .wcp-tick-r { right: 0; }
+.wcp.wcp-battle .wcp-stub-l { left: 2rem; }
+.wcp.wcp-battle .wcp-stub-r { right: 2rem; }
+
+.wcp.wcp-battle .wcp-line {
+    top: 9rem;
+    left: 12rem;
+    right: 12rem;
+    height: 1rem;
+}
+
+/* The frame does the separating: no dotted lines, no footer band. */
+.wcp.wcp-battle .wcp-header {
+    padding-bottom: 0;
+    margin-bottom: 2rem;
+    border-bottom-width: 0;
+}
+
+.wcp.wcp-battle .wcp-kill {
+    margin-top: 0;
+    padding-top: 0;
+    border-top-width: 0;
+}
+
+.wcp.wcp-battle .wcp-inputs {
+    margin: 1rem 0 0 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+/* Brighter than in the garage: there is no dark box behind them. */
+.wcp.wcp-battle .wcp-label,
+.wcp.wcp-battle .wcp-input {
+    color: #d0d0d0;
+}

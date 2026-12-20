@@ -12,7 +12,25 @@
 // Every id starts with "wcp-" and every lookup is scoped to the panel root,
 // because in the garage the panel lives inside the game's own page.
 
+//
+// FRAME_HTML and the divider are drawn in battle only (camoBattle.css); the
+// garage look hides them (camoPanel.css).
+
+const FRAME_HTML =
+    '<div class="wcp-battle-only wcp-glow"></div>' +
+    '<div class="wcp-battle-only wcp-frame">' +
+    ["edge-t", "edge-b", "edge-l", "edge-r", "corner-tl", "corner-tr", "corner-bl", "corner-br"]
+        .map(function (part) { return '<div class="wcp-' + part + '"></div>'; }).join("") +
+    '</div>';
+
+const DIVIDER_HTML =
+    '<div class="wcp-battle-only wcp-divider">' +
+    ["tick-l", "stub-l", "line", "stub-r", "tick-r"]
+        .map(function (part) { return '<div class="wcp-' + part + '"></div>'; }).join("") +
+    '</div>';
+
 export const PANEL_HTML =
+    FRAME_HTML +
     '<div class="wcp-row wcp-header">' +
     '  <span id="wcp-name"></span>' +
     '  <span id="wcp-assumption" class="wcp-label wcp-small"></span>' +
@@ -29,6 +47,7 @@ export const PANEL_HTML =
             '<span id="wcp-spot-moving-' + row[1] + '" class="wcp-c wcp-num"></span>' +
             '</div>';
     }).join("") +
+    DIVIDER_HTML +
     '<div class="wcp-row wcp-kill">' +
     '  <span id="wcp-kill-label" class="wcp-label">Unspotted kill</span>' +
     '  <span id="wcp-kill" class="wcp-num"></span>' +
