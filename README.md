@@ -46,7 +46,7 @@ To **remove** it, delete the `.wotmod` file from `mods\<game version>\`
 (and, to forget its saved positions and camo values,
 `mods\configs\wot-camo-panel\`).
 
-Built and tested on the EU client 2.4.2.2. **After a game update** the game
+Built for the EU client 2.4.2.2. **After a game update** the game
 uses a new `mods\<game version>\` folder: copy the file into it again (and
 check here for a newer release).
 
@@ -130,7 +130,7 @@ Windows, with the game installed.
    needs a game restart.
 4. **Check it loaded.** The game's `game.log` gets a line
    `[wot-camo-panel] ('loaded',)` and, in the garage,
-   `garage panel injected into the vehicle menu`. Errors from the mod
+   `garage panel injected into the vehicle inventory` (or `vehicle menu`). Errors from the mod
    appear there too.
 
 **Tests** (the formulas), under Python 3 and 2.7:
