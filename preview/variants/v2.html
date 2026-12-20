@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><title>v2 MoE pairs</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  /* Rows are the cover (open, 50%, 80% bush), columns standing and moving,
+     like the MoE box's 65% / 85% grid. */
+  .t .c { width: 52rem; text-align: right; }
+  .t .lab { flex: 1; }
+  .t.colhead { line-height: 15rem; }
+  .t.body { line-height: 23rem; }
+  .t.body .num { font-size: 21rem; }
+  .kill { margin-top: 3rem; padding-top: 3rem; border-top: 1rem dotted rgba(255, 255, 255, 0.3); line-height: 22rem; }
+  .kill .label { font-size: 12rem; } .kill .num { font-size: 16rem; margin-left: 6rem; }
+</style></head>
+<body><div id="panel" class="hidden">
+        <div class="row header"><span id="name"></span><span id="assumption" class="label small"></span></div>
+        <div class="row t colhead"><span class="lab label small">Spotted at</span><span class="c label small">Standing</span><span class="c label small">Moving</span></div>
+        <div class="row t body"><span class="lab label">open</span><span id="spot-still-0" class="c num"></span><span id="spot-moving-0" class="c num"></span></div>
+        <div class="row t body"><span class="lab label">50% bush</span><span id="spot-still-1" class="c num"></span><span id="spot-moving-1" class="c num"></span></div>
+        <div class="row t body"><span class="lab label">80% bush</span><span id="spot-still-2" class="c num"></span><span id="spot-moving-2" class="c num"></span></div>
+        <div class="row kill"><span id="kill-label" class="label">Unspotted kill</span><span id="kill" class="num"></span></div>
+        <div class="inputs">
+            <div class="row">
+                <span class="label">Camo</span><span id="camo" class="input"></span>
+                <span class="label">View</span><span id="view-range" class="input"></span>
+            </div>
+            <div class="row">
+                <span id="speed-label" class="label">Shells, m/s</span><span id="shell-speed" class="input"></span>
+            </div>
+        </div>
+</div></body></html>

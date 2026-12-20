@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>CamoPanelView</title>
+    <link rel="stylesheet" href="../../src/res/gui/gameface/mods/wot-camo-panel/camoPanel/camoPanel.css" />
+</head>
+<body>
+    <div id="panel" class="hidden">
+        <div class="row header">
+            <span id="name"></span>
+            <span id="assumption" class="label small"></span>
+        </div>
+
+        <!-- Calculated by the mod (docs/calculations.md): what the panel is for. -->
+        <div class="row grid head">
+            <span class="label">Spotted at</span>
+            <span class="cells">
+                <span class="cell label small">open</span>
+                <span class="cell label small">50%</span>
+                <span class="cell label small">80%</span>
+            </span>
+        </div>
+        <div class="row grid big">
+            <span class="label">Standing</span>
+            <span id="spot-still" class="cells"></span>
+        </div>
+        <div class="row grid big">
+            <span class="label">Moving</span>
+            <span id="spot-moving" class="cells"></span>
+        </div>
+        <div class="row kill">
+            <span id="kill-label" class="label">Unspotted kill</span>
+            <span id="kill" class="value"></span>
+        </div>
+
+        <!-- The tank's own values, the inputs above: small, for checking. -->
+        <div class="inputs">
+            <div class="row">
+                <span class="label">Camo</span>
+                <span id="camo" class="input"></span>
+                <span class="label">View</span>
+                <span id="view-range" class="input"></span>
+            </div>
+            <div class="row">
+                <span id="speed-label" class="label">Shells, m/s</span>
+                <span id="shell-speed" class="input"></span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

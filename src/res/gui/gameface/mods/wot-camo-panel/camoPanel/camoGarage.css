@@ -1,0 +1,11 @@
+/* WoT Camo Panel, garage widget: the panel injected into the game's garage
+   page (camoGarage.js). Only placement lives here; the look is camoPanel.css.
+   left / top are set inline by camoGarage.js (saved position or default). */
+#wcp-garage {
+    position: absolute;
+    z-index: 10;
+}
+
+#wcp-garage.wcp-dragging {
+    cursor: move;
+}

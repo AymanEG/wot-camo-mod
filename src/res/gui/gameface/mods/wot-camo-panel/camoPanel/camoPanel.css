@@ -1,0 +1,141 @@
+/* WoT Camo Panel. Styled like the marks-of-excellence box in the garage
+   (tv.lebwa.gunmarks): a solid dark box, condensed white numbers, grey labels.
+
+   Order follows importance: the calculated values lead (spotting ranges as
+   one row per cover, columns standing / moving, like the MoE box's 65% / 85%
+   grid; then the unspotted kill range), and the tank's own values they come
+   from sit small and grey in a footer, there only for checking.
+
+   Every selector is scoped under .wcp (and every class and id starts with
+   wcp-): in the garage this stylesheet is loaded into the game's own page.
+   The panel is 190 wide, the width of the MoE box. Where it sits is set by
+   camoPanel.html (battle window) or camoGarage.css (garage page).
+
+   Fonts are the game's Gameface families PFDINMax (numbers) and Warhelios
+   (text). Colours as plain values: Gameface drops a declaration
+   whose var() it cannot resolve. */
+.wcp {
+    width: 190rem;
+    padding: 6rem 10rem 0 10rem;
+    box-sizing: border-box;
+    background-color: rgba(22, 22, 22, 0.66);
+    font-family: "Warhelios";
+    color: #ffffff;
+    text-shadow: 0 0 2rem #000000;
+    /* The panel itself takes the mouse so Ctrl + drag can move it. */
+    pointer-events: auto;
+}
+
+.wcp.wcp-hidden {
+    display: none;
+}
+
+/* Tank values switched off in the settings: no footer, so close the box. */
+.wcp.wcp-compact {
+    padding-bottom: 4rem;
+}
+
+.wcp .wcp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    line-height: 18rem;
+    white-space: nowrap;
+}
+
+.wcp .wcp-label {
+    font-size: 13rem;
+    color: #b4b4b4;
+}
+
+.wcp .wcp-label.wcp-small {
+    font-size: 11rem;
+}
+
+.wcp .wcp-num {
+    font-family: "PFDINMax";
+    color: #ffffff;
+}
+
+/* Header: tank name, and the enemy the ranges assume. */
+.wcp .wcp-header {
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1rem dotted rgba(255, 255, 255, 0.3);
+}
+
+.wcp #wcp-name {
+    font-size: 14rem;
+    font-weight: bold;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 6rem;
+}
+
+/* Spotting table: label column, then standing and moving, right-aligned. */
+.wcp .wcp-t .wcp-lab {
+    flex: 1;
+}
+
+.wcp .wcp-t .wcp-c {
+    width: 52rem;
+    text-align: right;
+}
+
+.wcp .wcp-t.wcp-colhead {
+    line-height: 15rem;
+}
+
+.wcp .wcp-t.wcp-body {
+    line-height: 23rem;
+}
+
+.wcp .wcp-t.wcp-body .wcp-num {
+    font-size: 21rem;
+}
+
+.wcp .wcp-kill {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1rem dotted rgba(255, 255, 255, 0.3);
+    line-height: 22rem;
+}
+
+.wcp .wcp-kill .wcp-label {
+    font-size: 12rem;
+}
+
+.wcp .wcp-kill .wcp-num {
+    font-size: 16rem;
+    margin-left: 6rem;
+}
+
+/* The tank's own values: small and quiet, for checking the inputs. */
+.wcp .wcp-inputs {
+    margin: 5rem -10rem 0 -10rem;
+    padding: 3rem 10rem 4rem 10rem;
+    background-color: rgba(0, 0, 0, 0.32);
+}
+
+.wcp .wcp-inputs .wcp-row {
+    line-height: 15rem;
+}
+
+.wcp .wcp-inputs .wcp-label {
+    font-size: 11rem;
+}
+
+.wcp .wcp-input {
+    font-family: "PFDINMax";
+    font-size: 13rem;
+    color: #b4b4b4;
+}
+
+.wcp .wcp-inputs .wcp-label + .wcp-input {
+    margin-left: 4rem;
+}
+
+.wcp .wcp-inputs .wcp-input + .wcp-label {
+    margin-left: 10rem;
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>CamoPanelView</title>
+    <link rel="stylesheet" href="camoPanel.css" />
+    <style>
+        /* Battle: the panel's own window. The window surface is 256 x 256
+           logical px and is placed by Python; the panel sits 10 in from its
+           left edge and 4 down. Only the panel takes the mouse. */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 256rem;
+            height: 256rem;
+            pointer-events: none;
+            background: transparent;
+        }
+        #wcp-panel {
+            position: absolute;
+            left: 10rem;
+            top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="wcp-panel" class="wcp wcp-hidden"></div>
+    <script type="module" src="camoPanel.js"></script>
+</body>
+</html>

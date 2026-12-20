@@ -1,0 +1,8 @@
+[
+    {
+        "type": "Layout",
+        "id": "R.mods.wot_camo_panel.views.CamoPanelView",
+        "path": "coui://gui/gameface/mods/wot-camo-panel/camoPanel/camoPanel.html",
+        "parameters": {"entrance": "CamoPanelView", "impl": "gameface"}
+    }
+]

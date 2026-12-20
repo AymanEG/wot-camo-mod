@@ -1,0 +1,5 @@
+dist/
+tools/
+*.pyc
+preview/out/
+preview/fonts/

@@ -1,0 +1,22 @@
+/* Shared base for the design variations: same box, fonts and colours as the
+   shipped panel (MoE style). Each variation adds its own layout. */
+html, body { margin: 0; padding: 0; width: 256rem; height: 256rem; background: transparent; }
+#panel {
+    position: absolute; left: 10rem; top: 4rem; width: 190rem;
+    padding: 6rem 10rem 0 10rem; box-sizing: border-box;
+    background-color: rgba(22, 22, 22, 0.66);
+    font-family: "Warhelios"; color: #ffffff; text-shadow: 0 0 2rem #000000;
+}
+#panel.hidden { display: none; }
+.row { display: flex; justify-content: space-between; align-items: baseline; line-height: 18rem; white-space: nowrap; }
+.label { font-size: 13rem; color: #b4b4b4; }
+.small { font-size: 11rem; }
+.num { font-family: "PFDINMax"; color: #ffffff; }
+.header { padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1rem dotted rgba(255, 255, 255, 0.3); }
+#name { font-size: 14rem; font-weight: bold; color: #ffffff; overflow: hidden; text-overflow: ellipsis; margin-right: 6rem; }
+.inputs { margin: 5rem -10rem 0 -10rem; padding: 3rem 10rem 4rem 10rem; background-color: rgba(0, 0, 0, 0.32); }
+.inputs .row { line-height: 15rem; }
+.inputs .label { font-size: 11rem; }
+.input { font-family: "PFDINMax"; font-size: 13rem; color: #b4b4b4; }
+.inputs .label + .input { margin-left: 4rem; }
+.inputs .input + .label { margin-left: 10rem; }

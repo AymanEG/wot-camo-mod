@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  Design preview: loads the REAL panel HTML/CSS/render.js into a 256 x 256 frame (the
+  battle window's surface size) placed where mod_wot_camo_panel.py puts it,
+  over a 1080p battle screenshot. Values are sample data, not game data.
+
+  Render: see preview/render.ps1. Query options:
+    ?zoom=1   bottom-right corner enlarged 1.5x
+    ?zoom=2   close-up of the panel and the MoE box, 3.5x
+    ?scene=garage   garage screenshot, panel at the garage default position
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+  #stage {
+    position: relative; width: 1920px; height: 1080px;
+    background: url("file:///C:/Games/World_of_Tanks_EU/screenshots/shot_004.jpg") 0 0 / 1920px 1080px no-repeat;
+    transform-origin: 0 0;
+  }
+  /* DEFAULT_POSITIONS[BATTLE]: x 1185, y 676 */
+  #frame { position: absolute; left: 1185px; top: 676px; width: 256px; height: 256px; border: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <iframe id="frame" allowtransparency="true"
+    src="../src/res/gui/gameface/mods/wot-camo-panel/camoPanel/camoPanel.html"></iframe>
+</div>
+<script>
+  // Garage scene: other backdrop, and the garage default window position
+  // (DEFAULT_POSITIONS[GARAGE] in mod_wot_camo_panel.py: x 1112, y 268).
+  var garage = location.search.indexOf("scene=garage") >= 0;
+  if (garage) {
+    document.getElementById("stage").style.backgroundImage =
+      "url('file:///C:/Games/World_of_Tanks_EU/screenshots/shot_006.jpg')";
+    document.getElementById("frame").style.left = "1112px";
+    document.getElementById("frame").style.top = "268px";
+  }
+  // Camo and view range from the garage screenshot (Leopard 1, Bounty
+  // Optics); shell speeds from the game's guns.xml (105 mm L7A3); spotting
+  // and kill ranges computed from those with calc.py.
+  var SAMPLE = { name: "Leopard 1", camoStill: 33.21, camoMoving: 26.38, viewRange: 508,
+    enemyViewRange: 508, shellSpeed: [1480, 1613, 1173],
+    spotStill: [356, 264, 173, 63], spotMoving: [402, 311, 219, 109], kill: [242, 264, 191], killShell: null };
+  // ?hide=1: settings with the 25% row and the tank values switched off.
+  if (location.search.indexOf("hide=1") >= 0) {
+    SAMPLE.showCover = [true, false, true, true]; SAMPLE.showTankValues = false;
+  }
+  if (location.search.indexOf("scene=battle-shell") >= 0) {
+    SAMPLE.shellSpeed = [1480]; SAMPLE.kill = [242]; SAMPLE.killShell = "APCR";
+  }
+  var frame = document.getElementById("frame");
+  // ?variant=N: a design variation from preview/variants/ instead of the
+  // shipped panel (same ids, same render.js).
+  var variant = (location.search.match(/variant=(\d+)/) || [])[1];
+  if (variant) frame.src = "variants/v" + variant + ".html";
+  frame.addEventListener("load", function () {
+    var doc = frame.contentDocument;
+    // Gameface at interface scale 1: 1rem = 1px.
+    var style = doc.createElement("style");
+    // The game registers these font families itself; the preview loads the
+    // same TTFs (copied from res/packages/gui-part2.pkg into preview/fonts/).
+    var fonts = location.href.replace(/preview\.html.*$/, "fonts/");
+    style.textContent = "html { font-size: 1px; }" +
+      "@font-face { font-family: 'Warhelios'; font-weight: normal; src: url('" + fonts + "Warhelios-Regular.ttf'); }" +
+      "@font-face { font-family: 'Warhelios'; font-weight: bold; src: url('" + fonts + "Warhelios-Bold.ttf'); }" +
+      "@font-face { font-family: 'PFDINMax'; src: url('" + fonts + "PFDINMax-CompressedBold.ttf'); }";
+    doc.head.appendChild(style);
+    // The panel's own markup and render code (render.js), fed sample data
+    // instead of the game model.
+    var renderJs = location.href.replace(/preview\/preview\.html.*$/,
+      "src/res/gui/gameface/mods/wot-camo-panel/camoPanel/render.js");
+    var script = doc.createElement("script");
+    script.type = "module";
+    script.textContent = 'import { PANEL_HTML, render } from "' + renderJs + '";' +
+      'var root = document.getElementById("wcp-panel") || document.getElementById("panel");' +
+      'if (root.id === "wcp-panel") root.innerHTML = PANEL_HTML;' +
+      'render(root, ' + JSON.stringify(SAMPLE) + ');';
+    doc.body.appendChild(script);
+  });
+  if (location.search.indexOf("zoom=2") >= 0) {
+    // Close-up enlarged 3.2x (output 840 x 770): battle x 1150-1412, y 815-1055;
+    // garage at 2.8x: x 1070-1370, y 120-395.
+    document.getElementById("stage").style.transform = garage
+      ? "scale(2.0) translate(-1060px, -140px)"
+      : "scale(2.0) translate(-1120px, -665px)";
+  }
+  if (location.search.indexOf("zoom=1") >= 0) {
+    var stage = document.getElementById("stage");
+    // Show the area x 1000-1920, y 700-1080 enlarged 1.5x (output 1380 x 570).
+    stage.style.transform = "scale(1.5) translate(-1000px, -700px)";
+  }
+</script>
+</body>
+</html>

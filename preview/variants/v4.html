@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><title>v4 compact</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  /* Smallest footprint for battle: no footer band, the tank's values as one
+     grey footnote line. */
+  #panel { padding-bottom: 5rem; }
+  .header { border-bottom: 0; margin-bottom: 0; padding-bottom: 1rem; }
+  .cells { display: flex; }
+  .cell { width: 32rem; text-align: right; }
+  .grid.head { line-height: 14rem; }
+  .grid.body { line-height: 20rem; }
+  .grid.body .num { font-size: 17rem; } .kill .label { font-size: 12rem; } .kill .num { font-size: 16rem; margin-left: 6rem; }
+  .kill { line-height: 20rem; }
+  .foot { margin-top: 3rem; padding-top: 3rem; border-top: 1rem dotted rgba(255, 255, 255, 0.3);
+          font-family: "PFDINMax"; font-size: 11rem; line-height: 14rem; color: #8c8c8c; white-space: nowrap; overflow: hidden; }
+  #speed-label { display: none; }
+</style></head>
+<body><div id="panel" class="hidden">
+        <div class="row header"><span id="name"></span><span id="assumption" class="label small"></span></div>
+        <div class="row grid head"><span class="label small">Spotted at</span><span class="cells"><span class="cell label small">open</span><span class="cell label small">50%</span><span class="cell label small">80%</span></span></div>
+        <div class="row grid body"><span class="label">Standing</span><span class="cells"><span id="spot-still-0" class="cell num"></span><span id="spot-still-1" class="cell num"></span><span id="spot-still-2" class="cell num"></span></span></div>
+        <div class="row grid body"><span class="label">Moving</span><span class="cells"><span id="spot-moving-0" class="cell num"></span><span id="spot-moving-1" class="cell num"></span><span id="spot-moving-2" class="cell num"></span></span></div>
+        <div class="row kill"><span id="kill-label" class="label">Unspotted kill</span><span id="kill" class="num"></span></div>
+        <div class="foot"><span id="camo"></span> · <span id="view-range"></span> · <span id="shell-speed"></span><span id="speed-label"></span></div>
+</div></body></html>

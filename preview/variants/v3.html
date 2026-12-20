@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><title>v3 kill first</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  /* Unspotted kill range is the headline; spotting a compact table below. */
+  #kill { display: block; font-size: 26rem; line-height: 27rem; }
+  .killblock { margin-bottom: 4rem; padding-bottom: 4rem; border-bottom: 1rem dotted rgba(255, 255, 255, 0.3); }
+  .cells { display: flex; }
+  .cell { width: 32rem; text-align: right; }
+  .grid.head { line-height: 15rem; }
+  .grid.body { line-height: 21rem; }
+  .grid.body .label { padding-left: 8rem; }
+  .grid.body .num { font-size: 18rem; }
+</style></head>
+<body><div id="panel" class="hidden">
+        <div class="row header"><span id="name"></span><span id="assumption" class="label small"></span></div>
+        <div class="killblock"><span id="kill" class="num"></span><span id="kill-label" class="label small">Unspotted kill</span></div>
+        <div class="row grid head"><span class="label">Spotted at</span><span class="cells"><span class="cell label small">open</span><span class="cell label small">50%</span><span class="cell label small">80%</span></span></div>
+        <div class="row grid body"><span class="label">Standing</span><span class="cells"><span id="spot-still-0" class="cell num"></span><span id="spot-still-1" class="cell num"></span><span id="spot-still-2" class="cell num"></span></span></div>
+        <div class="row grid body"><span class="label">Moving</span><span class="cells"><span id="spot-moving-0" class="cell num"></span><span id="spot-moving-1" class="cell num"></span><span id="spot-moving-2" class="cell num"></span></span></div>
+        <div class="inputs">
+            <div class="row">
+                <span class="label">Camo</span><span id="camo" class="input"></span>
+                <span class="label">View</span><span id="view-range" class="input"></span>
+            </div>
+            <div class="row">
+                <span id="speed-label" class="label">Shells, m/s</span><span id="shell-speed" class="input"></span>
+            </div>
+        </div>
+</div></body></html>
