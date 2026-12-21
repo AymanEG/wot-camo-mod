@@ -25,7 +25,7 @@ SHOTS = {
     'battle': 'shot_016.jpg',    # Szakal, tank values on
     'layout': 'shot_017.jpg',    # the same, grass behind the tank values
     'garage': 'shot_014.jpg',    # AS-XX 40 t, all values on
-    'settings': 'shot_013.jpg',  # the WoT Camo Panel page of the mod menu
+    'settings': 'shot_027.jpg',  # the WoT Camo Panel page of the mod menu (0.1.2 text)
 }
 # Executor in one battle, with each shell loaded in turn, tank values off.
 SHELL_SHOTS = [('AP loaded', 'shot_025.jpg'), ('APCR loaded', 'shot_024.jpg'), ('HE loaded', 'shot_026.jpg')]
