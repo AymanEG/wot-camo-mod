@@ -3,3 +3,4 @@ tools/
 *.pyc
 preview/out/
 preview/fonts/
+wgmods/*.wotmod
