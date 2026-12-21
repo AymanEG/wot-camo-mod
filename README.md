@@ -20,24 +20,24 @@ spreadsheet, so you don't have to type anything into a sheet.
 
 ## Install
 
-1. You need **OpenWG Gameface** first. If you use Aslain's modpack, you
-   already have it. If not, get it from
-   [its download page](https://gitlab.com/openwg/wot.gameface/-/releases).
-2. Download `wot-camo-panel_<version>.wotmod` from the
+1. Download `wot-camo-panel_<version>.zip` from the
    [latest release](https://github.com/AymanEG/wot-camo-mod/releases/latest)
    (under "Assets").
-3. Close the game.
-4. Copy the file, without unzipping it, into your game's `mods` folder, in
-   the folder with the highest version number, for example
-   `C:\Games\World_of_Tanks_EU\mods\2.4.2.2\`.
+2. Close the game.
+3. Extract the ZIP into your game folder, for example
+   `C:\Games\World_of_Tanks_EU\`. Let it replace files if it asks.
    To find your game folder: in the Game Center, click the gear next to
    Play, then "Show in folder".
-5. Start the game. The panel shows in the garage and in battle.
+4. Start the game. The panel shows in the garage and in battle.
 
-**To update:** delete the old `.wotmod` file and copy in the new one. After
-a game update, copy the file into the new version folder in `mods`.
+The ZIP also holds **OpenWG GameFace**, which the panel needs. If you
+already have it (Aslain's modpack includes it), it is the same file.
 
-**To remove:** delete the `.wotmod` file.
+**To update:** delete the old `wot-camo-panel_*.wotmod` from
+`mods\<game version>\`, then extract the new ZIP. After a game update, the
+mods go in the new version folder in `mods`.
+
+**To remove:** delete `wot-camo-panel_*.wotmod` from `mods\<game version>\`.
 
 ## Use it
 
@@ -80,6 +80,8 @@ enemies.
   testing by Bishox and research by DarkNinja_.
 - The garage and battle panel code is adapted from
   [14th_ua's MoE Calculator](https://github.com/drizzer14/moe-calculator).
+- The download includes [OpenWG GameFace](https://gitlab.com/openwg/wot.gameface)
+  by Andrii Andruschyshyn (MIT licence), which the panel runs on.
 
 ## License
 

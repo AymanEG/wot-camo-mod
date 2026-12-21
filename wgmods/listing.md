@@ -6,7 +6,9 @@ checked by `wgmods/check_listing.py`.
 
 ## Mod file
 
-wot-camo-panel_0.1.2.wotmod (the GitHub release file, in this folder)
+wot-camo-panel_0.1.2.zip (in this folder): the mod plus OpenWG GameFace
+1.2.2 and its licence, laid out as mods\2.4.2.2\. Made by
+`build.py --package`; the .wotmod inside is the GitHub release file.
 
 ## Game version
 
@@ -65,17 +67,18 @@ In game: AngryMegalodon (EU).
 ## Installation
 
 <!-- field: installation, limit 1000 -->
-REQUIREMENTS
-OpenWG GameFace 1.2.2+
-ModsSettingsAPI 1.7.1+ (optional, for the settings)
+INCLUDED
+OpenWG GameFace 1.2.2 (MIT licence), which the panel needs. If you already have it, for example from Aslain's modpack, it is the same file in the same place.
+
+OPTIONAL
+ModsSettingsAPI 1.7.1+, for the settings screen.
 
 INSTALLATION
 1. Close World of Tanks.
-2. Make sure OpenWG GameFace is installed in mods\<version>\ (Aslain's modpack includes it).
-3. Copy wot-camo-panel_<version>.wotmod into mods\<version>\, for example mods\2.4.2.2\. Do not unzip it.
-4. Delete any older copy of the mod from that folder.
-5. Start the game. The panel shows in the Garage and in battle.
-6. After a game update, move the .wotmod to the new mods\<version>\ folder.
+2. Delete any older wot-camo-panel_*.wotmod from mods\<version>\.
+3. Extract the ZIP into your game folder, for example C:\Games\World_of_Tanks_EU\. Let it replace files if it asks.
+4. Start the game. The panel shows in the Garage and in battle.
+5. After a game update, move the mods to the new mods\<version>\ folder.
 
 ## Current version changes
 
@@ -113,4 +116,4 @@ Leave empty (you are the author).
 ## Information for moderators
 
 <!-- field: moderators, limit 1000 -->
-Shows spotting ranges and the unspotted kill range for the player's own tank only, from values the garage already shows (VehicleParams). Nothing about enemies, no network calls, no data sent anywhere. Garage: injected into the garage page with OpenWG GameFace (gf_mod_inject). Battle: a small GameFace window. Settings through ModsSettingsAPI. Saves its settings and camo values in mods\configs\wot-camo-panel\. The Garage and battle panel code is adapted from 14th_ua's MoE Calculator under its terms (credit with a link). Full source: https://github.com/AymanEG/wot-camo-mod
+Shows spotting ranges and the unspotted kill range for the player's own tank only, from values the garage already shows (VehicleParams). Nothing about enemies, no network calls, no data sent anywhere. The ZIP bundles the unchanged official OpenWG GameFace 1.2.2 (MIT, gitlab.com/openwg/wot.gameface, licence included), which provides gf_mod_inject and the model.js helper both panels use. Garage: injected into the garage page with gf_mod_inject. Battle: a small GameFace window. Settings through ModsSettingsAPI. Saves its settings and camo values in mods\configs\wot-camo-panel\. The Garage and battle panel code is adapted from 14th_ua's MoE Calculator under its terms (credit with a link). Full source: https://github.com/AymanEG/wot-camo-mod

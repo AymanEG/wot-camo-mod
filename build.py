@@ -3,6 +3,8 @@
 
     tools\\python27\\python.exe build.py            build dist/<id>_<version>.wotmod
     tools\\python27\\python.exe build.py --install  build, then copy into the game
+    tools\\python27\\python.exe build.py --package  also dist/<id>_<version>.zip, the
+        download for players: the mod plus OpenWG GameFace (third_party/)
 
 The game folder is C:\\Games\\World_of_Tanks_EU unless the WOT_GAME
 environment variable names another one.
@@ -25,6 +27,8 @@ SRC = os.path.join(ROOT, 'src')
 DIST = os.path.join(ROOT, 'dist')
 GAME = os.environ.get('WOT_GAME', r'C:\Games\World_of_Tanks_EU')
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)
+# OpenWG GameFace release bundled in the download ZIP (third_party/openwg-gameface).
+GAMEFACE = 'net.openwg.gameface_1.2.2.wotmod'
 
 
 def read_meta():
@@ -93,11 +97,42 @@ def install(mod_id, wotmod):
     print('Installed into', target_dir)
 
 
+def package(mod_id, wotmod):
+    """The download ZIP: the mod plus the OpenWG GameFace it needs, laid out
+    as the game folder's mods/<game version>/, so players extract it into
+    the game folder. GameFace goes where Aslain's modpack puts it, so a
+    player who already has it gets the same file in the same place."""
+    version = os.environ.get('WOT_VERSION') or game_version()
+    gameface = os.path.join(ROOT, 'third_party', 'openwg-gameface', GAMEFACE)
+    if not os.path.isfile(gameface):
+        sys.exit('Bundled GameFace not found: %s' % gameface)
+    _, mod_version = read_meta()
+    out = os.path.join(DIST, '%s_%s.zip' % (mod_id, mod_version))
+    base = 'mods/%s/' % version
+    files = [
+        (base + os.path.basename(wotmod), wotmod),
+        (base + 'net.openwg/' + GAMEFACE, gameface),
+        (base + 'net.openwg/net.openwg.gameface_LICENSE.txt',
+         os.path.join(ROOT, 'third_party', 'openwg-gameface', 'LICENSE')),
+    ]
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for arc, full in files:
+            info = zipfile.ZipInfo(arc, date_time=FIXED_DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            with open(full, 'rb') as fh:
+                zf.writestr(info, fh.read())
+    print('Packaged', out)
+    return out
+
+
 def main():
     if sys.version_info[:2] != (2, 7):
         sys.exit('Run with Python 2.7 (tools\\python27\\python.exe), got %d.%d'
                  % sys.version_info[:2])
     mod_id, out = build()
+    if '--package' in sys.argv:
+        package(mod_id, out)
     if '--install' in sys.argv:
         install(mod_id, out)
 

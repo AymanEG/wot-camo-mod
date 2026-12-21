@@ -44,3 +44,11 @@ These parts stay under that mod's license
 use, modify and share, including in modpacks, as long as it stays free of
 charge, credits 14th_ua and keeps the link above. The mod as a whole contains
 these parts, so it may not be sold while they are in it.
+
+## Bundled: OpenWG GameFace
+
+The download ZIP includes the unchanged official release of **OpenWG
+GameFace** 1.2.2, Copyright © 2024-2026 Andrii Andruschyshyn,
+https://gitlab.com/openwg/wot.gameface, under the MIT licence. Its licence
+text ships next to it in the ZIP and is in
+`third_party/openwg-gameface/LICENSE`.

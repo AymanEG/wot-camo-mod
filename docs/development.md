@@ -62,9 +62,15 @@ it, over screenshots from the game folder, in the game's own fonts (copied
 from the game's `res\packages\gui-part2.pkg` into `preview\fonts\`, which is
 git-ignored). Output goes to `preview\out\`.
 
-**Making a release:** raise `<version>` in `src/meta.xml`, build, then
+**Making a release:** raise `<version>` in `src/meta.xml`, then build with
+`--package`. Besides the `.wotmod` this makes `dist\wot-camo-panel_<version>.zip`,
+the download for players: the mod plus OpenWG GameFace 1.2.2 (MIT, bundled
+in `third_party/openwg-gameface/`, as WGMods requires), laid out as
+`mods\<game version>\`. Then
 
-    gh release create v<version> dist\wot-camo-panel_<version>.wotmod --title "WoT Camo Panel <version>" --notes "..."
+    gh release create v<version> dist\wot-camo-panel_<version>.zip dist\wot-camo-panel_<version>.wotmod --title "WoT Camo Panel <version>" --notes "..."
+
+For WGMods, upload the ZIP (see `wgmods/listing.md`).
 
 ## Files
 
@@ -75,7 +81,8 @@ git-ignored). Output goes to `preview\out\`.
 | `src/res/scripts/client/wot_camo_panel/calc.py` | the formulas, as pure functions (tested in `tests/test_calc.py`) |
 | `src/res/gui/gen_resources/wot-camo-panel.json` | registers the battle view `R.mods.wot_camo_panel.views.CamoPanelView` |
 | `src/res/gui/gameface/mods/wot-camo-panel/camoPanel/` | the panel UI: `render.js` (markup, fills the panel), `camoPanel.css` (garage look and shared layout, scoped under `.wcp`), `camoBattle.css` (battle look: the thin frame), `camoGarage.js`/`.css` (garage widget), `camoPanel.html`/`.js` (battle view) |
-| `build.py` | compiles and packs the .wotmod |
+| `build.py` | compiles and packs the .wotmod; `--package` also makes the download ZIP |
+| `third_party/openwg-gameface/` | the OpenWG GameFace release bundled in the ZIP, with its licence |
 | `docs/calculations.md` | the formulas and how they are applied |
 | `docs/development.md` | this page |
 | `preview/` | the design preview (`render.ps1`); `readme_images.py` crops the README pictures from game screenshots |
