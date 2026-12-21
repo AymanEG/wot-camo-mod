@@ -15,9 +15,14 @@ for you. A test checks the mod against the spreadsheet's own results.
 The numbers use your tank's current setup (crew, skills, equipment,
 directives, camo paint), not its base stats, and update when you change
 equipment. The panel shows in the garage and in battle, styled like the
-marks-of-excellence box.
+marks-of-excellence box in each: see-through with a thin frame in battle, a
+dark box in the garage.
 
 ![The panel and what each part means](docs/images/panel-layout.png)
+
+| In battle, under the MoE box | In the garage |
+|---|---|
+| ![The panel in a real battle](docs/images/in-battle.png) | ![The panel in the garage](docs/images/panel-garage.png) |
 
 ## Download and install
 
@@ -162,7 +167,7 @@ git-ignored). Output goes to `preview\out\`.
 | `src/res/gui/gameface/mods/wot-camo-panel/camoPanel/` | the panel UI: `render.js` (markup, fills the panel), `camoPanel.css` (garage look and shared layout, scoped under `.wcp`), `camoBattle.css` (battle look: the thin frame), `camoGarage.js`/`.css` (garage widget), `camoPanel.html`/`.js` (battle view) |
 | `build.py` | compiles and packs the .wotmod |
 | `docs/calculations.md` | the formulas and how they are applied |
-| `preview/` | the design preview |
+| `preview/` | the design preview; `readme_images.py` makes the README pictures from its renders |
 
 ## How it works
 
