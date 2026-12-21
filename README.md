@@ -12,6 +12,12 @@ It reads your tank's real setup (crew, equipment, camo) and updates when
 you change it. The numbers come from iyouxin's Spotting Calculator
 spreadsheet, so you don't have to type anything into a sheet.
 
+The numbers are estimates. They assume the enemy sees as far as you do
+and uses the Commander's Vision System, and that a bush gives exactly
+its cover; the unspotted kill range comes from shell speed only. In
+battle the real distance also depends on the enemy's actual view range,
+crew and equipment, and on the bushes and ground between you.
+
 ![The panel and what each part means](docs/images/panel-layout.png)
 
 | In battle | In the garage |

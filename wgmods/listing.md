@@ -29,20 +29,22 @@ WoT Camo Panel
 ## Mod description
 
 <!-- field: description, limit 3000 -->
-See when the enemy will spot you, for the tank you have selected, in the Garage and live in battle.
+Estimates when the enemy will spot you, for the tank you have selected, in the Garage and live in battle.
 
 WHAT IT SHOWS
 
 Spotted at
-How close an enemy can come before they spot you, in metres: standing and moving, in the open and behind 25%, 50% and 80% bush. The enemy is assumed to see as far as you do (never less than 470 m, which you can change) and to use the Commander's Vision System (CVS).
+An estimate of how close an enemy can come before they spot you, in metres: standing and moving, in the open and behind 25%, 50% and 80% bush. It assumes the enemy sees as far as you do (never less than 470 m, which you can change) and uses the Commander's Vision System (CVS), and that the bush gives exactly that much cover.
 
 Unspotted kill
-Your unspotted kill range: the closest an enemy can be when you kill it and still stay hidden. In battle it is for the shell you have loaded and changes when you switch shells. In the Garage it lists every shell.
+An estimate of your unspotted kill range: the closest an enemy can be when you kill it and still stay hidden. It comes from your shell speed only (shell speed / 6 - 5 m). In battle it is for the shell you have loaded and changes when you switch shells. In the Garage it lists every shell.
 
 Your tank's own values
 Camo standing and moving, view range and shell speed, small at the bottom, so you can check what the numbers are based on. You can hide them.
 
 The numbers use your tank's current setup (crew, skills, equipment, directives, camo paint), not its base stats, and update when you change equipment.
+
+All figures are estimates. In battle the real distance also depends on the enemy's actual view range, crew and equipment, and on the bushes and ground between you.
 
 LOOKS LIKE YOUR MOE BOX
 
