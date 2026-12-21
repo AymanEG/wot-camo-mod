@@ -22,7 +22,8 @@ spreadsheet, so you don't have to type anything into a sheet.
 
 1. Download `wot-camo-panel_<version>.zip` from the
    [latest release](https://github.com/AymanEG/wot-camo-mod/releases/latest)
-   (under "Assets").
+   (under "Assets"), or from its
+   [WGMods page](https://wgmods.net/8396).
 2. Close the game.
 3. Extract the ZIP into your game folder, for example
    `C:\Games\World_of_Tanks_EU\`. Let it replace files if it asks.
