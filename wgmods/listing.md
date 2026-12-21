@@ -1,0 +1,116 @@
+# WGMods listing: WoT Camo Panel
+
+Text to paste into the "Adding mods" form on https://wgmods.net (modmaker
+section). Each field below is one box of the form. Character limits are
+checked by `wgmods/check_listing.py`.
+
+## Mod file
+
+wot-camo-panel_0.1.2.wotmod (the GitHub release file, in this folder)
+
+## Game version
+
+2.4.2.2
+
+## Mod version
+
+0.1.2
+
+## Cover image
+
+cover.png
+
+## Mod name
+
+WoT Camo Panel
+
+## Mod description
+
+<!-- field: description, limit 3000 -->
+See when the enemy will spot you, for the tank you have selected, in the Garage and live in battle.
+
+WHAT IT SHOWS
+
+Spotted at
+How close an enemy can come before they spot you, in metres: standing and moving, in the open and behind 25%, 50% and 80% bush. The enemy is assumed to see as far as you do (never less than 470 m, which you can change) and to use the Commander's Vision System (CVS).
+
+Unspotted kill
+Your unspotted kill range: the closest an enemy can be when you kill it and still stay hidden. In battle it is for the shell you have loaded and changes when you switch shells. In the Garage it lists every shell.
+
+Your tank's own values
+Camo standing and moving, view range and shell speed, small at the bottom, so you can check what the numbers are based on. You can hide them.
+
+The numbers use your tank's current setup (crew, skills, equipment, directives, camo paint), not its base stats, and update when you change equipment.
+
+LOOKS LIKE YOUR MOE BOX
+
+In the Garage the panel is a dark box; in battle it is see-through with a thin frame, to sit nicely next to a Marks of Excellence box. Hold Ctrl and drag it to move it. The Garage and battle each remember their own spot.
+
+SETTINGS
+
+From the mod settings menu (ModsSettingsAPI or Aslain's mod menu): choose which bush rows to show, hide your tank's own values, and set the enemy's minimum view range. Without a settings menu the panel works with the defaults.
+
+CALCULATIONS
+
+Based on iyouxin's Spotting Calculator V5 spreadsheet (made by Infra / Kaleopan, testing by Bishox, research by DarkNinja_). The mod reads your camo and view range from the game and works the numbers out for you, so you don't have to type them into a sheet. A test checks the mod against the spreadsheet's own results.
+
+FAIR PLAY
+
+The panel shows only information about your own tank, worked out from numbers the game already shows you in the Garage. It shows nothing about enemies.
+
+Free to use, change and include in modpacks with credit to AymanEG. The Garage and battle panel code is adapted from 14th_ua's MoE Calculator. Source code: github.com/AymanEG/wot-camo-mod
+
+In game: AngryMegalodon (EU).
+
+## Installation
+
+<!-- field: installation, limit 1000 -->
+REQUIREMENTS
+OpenWG GameFace 1.2.2+
+ModsSettingsAPI 1.7.1+ (optional, for the settings)
+
+INSTALLATION
+1. Close World of Tanks.
+2. Make sure OpenWG GameFace is installed in mods\<version>\ (Aslain's modpack includes it).
+3. Copy wot-camo-panel_<version>.wotmod into mods\<version>\, for example mods\2.4.2.2\. Do not unzip it.
+4. Delete any older copy of the mod from that folder.
+5. Start the game. The panel shows in the Garage and in battle.
+6. After a game update, move the .wotmod to the new mods\<version>\ folder.
+
+## Current version changes
+
+<!-- field: changes -->
+Clearer wording in the settings screen: Unspotted kill now says what the number means. After this update your WoT Camo Panel settings go back to the defaults once.
+
+## Changelogs for the previous versions
+
+Click "Add changelogs" once per version.
+
+Version 0.1.1
+
+The battle panel now has its own look: see-through with a thin frame, matching the Marks of Excellence box in battle. The Garage keeps the dark box. The Standing and Moving numbers now line up on the right.
+
+Version 0.1.0
+
+First release.
+
+## Categories
+
+User Interface, Stats
+
+## Screenshots (up to 5)
+
+1. screenshots/1-panel-layout.png: what each part of the panel means
+2. screenshots/2-in-battle.png: in battle, under the MoE box
+3. screenshots/3-shells.png: unspotted kill for AP, APCR and HE
+4. screenshots/4-garage.png: in the Garage
+5. screenshots/5-settings.png: the settings screen
+
+## Created by
+
+Leave empty (you are the author).
+
+## Information for moderators
+
+<!-- field: moderators, limit 1000 -->
+Shows spotting ranges and the unspotted kill range for the player's own tank only, from values the garage already shows (VehicleParams). Nothing about enemies, no network calls, no data sent anywhere. Garage: injected into the garage page with OpenWG GameFace (gf_mod_inject). Battle: a small GameFace window. Settings through ModsSettingsAPI. Saves its settings and camo values in mods\configs\wot-camo-panel\. The Garage and battle panel code is adapted from 14th_ua's MoE Calculator under its terms (credit with a link). Full source: https://github.com/AymanEG/wot-camo-mod
