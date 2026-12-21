@@ -62,7 +62,7 @@ def layout():
     notes = [
         (1, 60, 30, 'Tank, and the enemy assumed:', ['your view range (min. 470 m), with CVS']),
         (2, 190, 140, 'Spotted at, in metres:', ['how close an enemy can come before', 'spotting you, standing or moving']),
-        (3, 340, 262, 'Unspotted kill, in metres:', ['how far you can shoot without being', 'spotted, for the loaded shell']),
+        (3, 340, 262, 'Unspotted kill, in metres:', ['the closest an enemy can be when you', 'kill it and still stay hidden (loaded shell)']),
         (4, 392, 370, "Your tank's own values:", ['camo, view range, shell speed', '(can be hidden in the settings)']),
     ]
     x_line = panel.width + 25

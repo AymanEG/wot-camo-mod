@@ -5,7 +5,8 @@ shows, for the tank you drive:
 
 - **how close an enemy can get before they spot you**, standing still and
   moving, in the open and behind bushes
-- **how far you can shoot without being spotted**
+- **your unspotted kill range:** the closest an enemy can be when you kill
+  it and still stay hidden
 
 It reads your tank's real setup (crew, equipment, camo) and updates when
 you change it. The numbers come from iyouxin's Spotting Calculator
