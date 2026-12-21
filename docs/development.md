@@ -13,6 +13,9 @@ using CVS in the spotting slot:
     each kept between 50 m and 445 m
     Unspotted kill:  ShellSpeed / 6 - 5
 
+"Spotted at" is how close an enemy can come before they spot you; the unspotted kill range is
+the closest an enemy can be when you kill it and still stay hidden.
+
 Bush is 0, 0.25, 0.5 or 0.8. The full notes, with a worked example and the
 check against the spreadsheet, are in [calculations.md](calculations.md).
 

@@ -3,7 +3,7 @@
 A World of Tanks (PC) mod by [AymanEG](https://github.com/AymanEG) that
 shows, for the tank you drive:
 
-- **how close an enemy can get before they spot you**, standing still and
+- **how close an enemy can come before they spot you**, standing still and
   moving, in the open and behind bushes
 - **your unspotted kill range:** the closest an enemy can be when you kill
   it and still stay hidden

@@ -135,7 +135,7 @@ def _saved_positions():
 # panel. Bump SETTINGS_VERSION when the template changes, or the settings
 # screen keeps showing the old one.
 SETTINGS_LINKAGE = 'wot_camo_panel'
-SETTINGS_VERSION = 3
+SETTINGS_VERSION = 4
 # varName per cover row, in calc.FOLIAGE order, with its label.
 COVER_SETTINGS = (('showOpen', 'Open ground'), ('show25', '25% bush'),
                   ('show50', '50% bush'), ('show80', '80% bush'))
@@ -172,7 +172,8 @@ def _settings_template():
                     'than the minimum below. Results stay between 50 and 445 m.',
         }, {
             'type': 'Label',
-            'text': 'Unspotted kill: shell speed / 6 - 5 m.',
+            'text': 'Unspotted kill: the closest an enemy can be when you kill '
+                    'it and still stay hidden (shell speed / 6 - 5 m).',
         }, {
             'type': 'Label',
             'text': 'Move the panel: hold Ctrl and drag it, in the garage and in '
