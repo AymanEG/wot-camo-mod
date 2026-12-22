@@ -2,7 +2,7 @@
     <!-- Unique mod id. Mods with the same id count as versions of one mod. -->
     <id>wot-camo-panel</id>
     <!-- Compared character by character, so keep segments zero-padded. -->
-    <version>0.1.2</version>
+    <version>0.1.3</version>
     <name>WoT Camo Panel</name>
     <description>For the tank you drive, in the garage and in battle: how close an enemy can come before they spot you (standing and moving, in the open and behind 25/50/80% bush), and your unspotted kill range, the closest an enemy can be when you kill it and still stay hidden. Based on iyouxin's Spotting Calculator V5.
 

@@ -52,3 +52,11 @@ GameFace** 1.2.2, Copyright © 2024-2026 Andrii Andruschyshyn,
 https://gitlab.com/openwg/wot.gameface, under the MIT licence. Its licence
 text ships next to it in the ZIP and is in
 `third_party/openwg-gameface/LICENSE`.
+
+## Bundled: Mod Menu by Aslain
+
+The download ZIP also includes the unchanged official release of **Mod
+Menu** 2.1.22 by Aslain, https://github.com/Aslain/modmenu. Its README
+allows passing the `.wotmod` on unchanged ("a mod pack may include it"); the
+project's source is MIT, the built mod is not. Its terms and NOTICE ship
+next to it in the ZIP and are in `third_party/aslain-modmenu/TERMS.txt`.

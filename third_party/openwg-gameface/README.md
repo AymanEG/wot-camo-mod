@@ -15,4 +15,4 @@ already have GameFace, for example from Aslain's modpack, get the same file
 in the same place.
 
 To update it: download the new `.wotmod` from the releases page, replace the
-file here, and update `GAMEFACE` in `build.py` and the hash above.
+file here, and update `BUNDLED` in `build.py` and the hash above.

@@ -64,9 +64,11 @@ git-ignored). Output goes to `preview\out\`.
 
 **Making a release:** raise `<version>` in `src/meta.xml`, then build with
 `--package`. Besides the `.wotmod` this makes `dist\wot-camo-panel_<version>.zip`,
-the download for players: the mod plus OpenWG GameFace 1.2.2 (MIT, bundled
-in `third_party/openwg-gameface/`, as WGMods requires), laid out as
-`mods\<game version>\`. Then
+the download for players: the mod plus OpenWG GameFace 1.2.2 (MIT, in
+`third_party/openwg-gameface/`, as WGMods requires) and Aslain's Mod Menu
+2.1.22 for the settings window (`third_party/aslain-modmenu/`), laid out as
+`mods\<game version>\`. Always build with `--package`, so the ZIP and the
+.wotmod hold the same build. Then
 
     gh release create v<version> dist\wot-camo-panel_<version>.zip dist\wot-camo-panel_<version>.wotmod --title "WoT Camo Panel <version>" --notes "..."
 
@@ -83,6 +85,8 @@ For WGMods, upload the ZIP (see `wgmods/listing.md`).
 | `src/res/gui/gameface/mods/wot-camo-panel/camoPanel/` | the panel UI: `render.js` (markup, fills the panel), `camoPanel.css` (garage look and shared layout, scoped under `.wcp`), `camoBattle.css` (battle look: the thin frame), `camoGarage.js`/`.css` (garage widget), `camoPanel.html`/`.js` (battle view) |
 | `build.py` | compiles and packs the .wotmod; `--package` also makes the download ZIP |
 | `third_party/openwg-gameface/` | the OpenWG GameFace release bundled in the ZIP, with its licence |
+| `third_party/aslain-modmenu/` | Aslain's Mod Menu release bundled in the ZIP (settings window), with its terms |
+| `src/res/gui/maps/icons/wot-camo-panel/icon.png` | the mod's icon in the Modifications list (only shown without Mod Menu) |
 | `docs/calculations.md` | the formulas and how they are applied |
 | `docs/development.md` | this page |
 | `preview/` | the design preview (`render.ps1`); `readme_images.py` crops the README pictures from game screenshots |
@@ -119,6 +123,13 @@ The same split as drizzer14's moe-calculator:
   `onCurrentShellChanged`.
 - Shell speed: stored speed / `projectileSpeedFactor`, as the garage shows it.
 - Positions are saved in `mods\configs\wot-camo-panel\positions.json`.
+- **Settings:** registered through the ModsSettings API, asking
+  `gui.aslainMenu` (Aslain's Mod Menu, bundled) first and izeberg's
+  `gui.modsSettingsApi` second. The template's `enabled` switch hides both
+  panels. The layout is two columns, meant for Mod Menu, which wraps long
+  text; izeberg's Flash window does not. Without Mod Menu the mod also adds
+  its own row to the ModsList API's Modifications list, which opens
+  izeberg's window.
 
 Known limit (battle only): the battle panel window is a 256 x 256 surface.
 While the cursor is visible (Ctrl in battle), that square can catch clicks

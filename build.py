@@ -4,7 +4,8 @@
     tools\\python27\\python.exe build.py            build dist/<id>_<version>.wotmod
     tools\\python27\\python.exe build.py --install  build, then copy into the game
     tools\\python27\\python.exe build.py --package  also dist/<id>_<version>.zip, the
-        download for players: the mod plus OpenWG GameFace (third_party/)
+        download for players: the mod plus OpenWG GameFace and Aslain's
+        Mod Menu (third_party/)
 
 The game folder is C:\\Games\\World_of_Tanks_EU unless the WOT_GAME
 environment variable names another one.
@@ -27,8 +28,15 @@ SRC = os.path.join(ROOT, 'src')
 DIST = os.path.join(ROOT, 'dist')
 GAME = os.environ.get('WOT_GAME', r'C:\Games\World_of_Tanks_EU')
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)
-# OpenWG GameFace release bundled in the download ZIP (third_party/openwg-gameface).
-GAMEFACE = 'net.openwg.gameface_1.2.2.wotmod'
+# Official releases bundled, unchanged, in the download ZIP, each with its
+# licence: (folder in third_party/, file, its licence or terms there, folder
+# under mods/<game version>/).
+# The places match Aslain's modpack, so a player who has them gets the same
+# file in the same place.
+BUNDLED = [
+    ('openwg-gameface', 'net.openwg.gameface_1.2.2.wotmod', 'LICENSE', 'net.openwg/'),
+    ('aslain-modmenu', 'aslain.modmenu_2.1.22.wotmod', 'TERMS.txt', ''),
+]
 
 
 def read_meta():
@@ -98,23 +106,21 @@ def install(mod_id, wotmod):
 
 
 def package(mod_id, wotmod):
-    """The download ZIP: the mod plus the OpenWG GameFace it needs, laid out
+    """The download ZIP: the mod plus the mods it needs (BUNDLED), laid out
     as the game folder's mods/<game version>/, so players extract it into
-    the game folder. GameFace goes where Aslain's modpack puts it, so a
-    player who already has it gets the same file in the same place."""
+    the game folder and the mod works on its own."""
     version = os.environ.get('WOT_VERSION') or game_version()
-    gameface = os.path.join(ROOT, 'third_party', 'openwg-gameface', GAMEFACE)
-    if not os.path.isfile(gameface):
-        sys.exit('Bundled GameFace not found: %s' % gameface)
     _, mod_version = read_meta()
     out = os.path.join(DIST, '%s_%s.zip' % (mod_id, mod_version))
     base = 'mods/%s/' % version
-    files = [
-        (base + os.path.basename(wotmod), wotmod),
-        (base + 'net.openwg/' + GAMEFACE, gameface),
-        (base + 'net.openwg/net.openwg.gameface_LICENSE.txt',
-         os.path.join(ROOT, 'third_party', 'openwg-gameface', 'LICENSE')),
-    ]
+    files = [(base + os.path.basename(wotmod), wotmod)]
+    for folder, name, licence, sub in BUNDLED:
+        src = os.path.join(ROOT, 'third_party', folder)
+        if not os.path.isfile(os.path.join(src, name)):
+            sys.exit('Bundled mod not found: %s' % os.path.join(src, name))
+        files.append((base + sub + name, os.path.join(src, name)))
+        files.append((base + sub + name.rsplit('_', 1)[0] + '_LICENSE.txt',
+                      os.path.join(src, licence)))
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:
         for arc, full in files:
             info = zipfile.ZipInfo(arc, date_time=FIXED_DATE)

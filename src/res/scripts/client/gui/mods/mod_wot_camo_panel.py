@@ -133,13 +133,16 @@ def _saved_positions():
 # the tank's own values are shown at the bottom. Everything shown by default.
 # The screen also explains the rule behind the numbers and how to move the
 # panel. Bump SETTINGS_VERSION when the template changes, or the settings
-# screen keeps showing the old one.
+# screen keeps showing the old one. Laid out for Aslain's Mod Menu (bundled
+# in the download), which wraps the explanation text.
 SETTINGS_LINKAGE = 'wot_camo_panel'
 SETTINGS_VERSION = 4
 # varName per cover row, in calc.FOLIAGE order, with its label.
 COVER_SETTINGS = (('showOpen', 'Open ground'), ('show25', '25% bush'),
                   ('show50', '50% bush'), ('show80', '80% bush'))
-_settings = {'minViewRange': calc.DEFAULT_MIN_VIEW_RANGE, 'showTankValues': True}
+# 'enabled' is the settings window's on/off switch for the whole mod.
+_settings = {'enabled': True, 'minViewRange': calc.DEFAULT_MIN_VIEW_RANGE,
+             'showTankValues': True}
 _settings.update((name, True) for name, _ in COVER_SETTINGS)
 _settings_registered = False
 
@@ -218,7 +221,7 @@ def _apply_settings(values):
             return
         if values.get('minViewRange') is not None:
             _settings['minViewRange'] = int(values['minViewRange'])
-        for name in ['showTankValues'] + [n for n, _ in COVER_SETTINGS]:
+        for name in ['enabled', 'showTankValues'] + [n for n, _ in COVER_SETTINGS]:
             if values.get(name) is not None:
                 _settings[name] = bool(values[name])
     except Exception:
@@ -251,6 +254,46 @@ def register_settings():
         else:
             _apply_settings(api.setModTemplate(SETTINGS_LINKAGE, template, _on_settings_changed))
         _settings_registered = True
+    except Exception:
+        LOG_CURRENT_EXCEPTION()
+    _add_to_mods_list()
+
+
+# Our own row in the garage's Modifications list (ModsList API), like other
+# mods have; clicking it opens the ModsSettings window. Without ModsList API
+# or izeberg's window there is no row, and none with Aslain's Mod Menu, which
+# holds the settings there instead.
+MODS_LIST_ID = 'wot_camo_panel'
+MODS_LIST_ICON = 'gui/maps/icons/wot-camo-panel/icon.png'
+
+
+def _open_settings_window():
+    try:
+        from gui.modsSettingsApi import g_modsSettingsApi
+        from gui.modsSettingsApi.view import loadView
+        loadView(g_modsSettingsApi)
+    except Exception:
+        LOG_CURRENT_EXCEPTION()
+
+
+def _add_to_mods_list():
+    try:
+        __import__('gui.aslainMenu')
+        return
+    except Exception:
+        pass
+    try:
+        from gui.modsListApi import g_modsListApi
+        import gui.modsSettingsApi.view  # noqa: F401, the window we open
+    except Exception:
+        return
+    try:
+        g_modsListApi.addModification(
+            id=MODS_LIST_ID, name='WoT Camo Panel',
+            description='Spotting ranges and unspotted kill range for your tank. '
+                        'Click to open its settings.',
+            icon=MODS_LIST_ICON, enabled=True, login=False, lobby=True,
+            callback=_open_settings_window)
     except Exception:
         LOG_CURRENT_EXCEPTION()
 
@@ -529,7 +572,7 @@ class Panel(object):
         if self.view is None:
             return
         try:
-            data = self.data_source()
+            data = self.data_source() if _settings['enabled'] else None
             self.view.viewModel.setData(json.dumps(data) if data else '')
         except Exception:
             LOG_CURRENT_EXCEPTION()
@@ -731,7 +774,7 @@ def garage_push():
         _garage_detach()
         return
     try:
-        visible = _in_garage() and _setup_closed()
+        visible = _settings['enabled'] and _in_garage() and _setup_closed()
         panel = garage_data() if visible else None
         pos, legacy = _garage_position()
         payload = {'visible': bool(visible and panel), 'panel': panel,
