@@ -6,9 +6,8 @@ checked by `wgmods/check_listing.py`.
 
 ## Mod file
 
-wot-camo-panel_0.1.3.zip (in this folder): the mod plus OpenWG GameFace
-1.2.2 and Aslain's Mod Menu 2.1.22 with their licence and terms, laid out
-as mods\2.4.2.2\. Made by
+wot-camo-panel_0.1.4.zip (in this folder): the mod plus OpenWG GameFace
+1.2.2 with its licence, laid out as mods\2.4.2.2\. Made by
 `build.py --package`; the .wotmod inside is the GitHub release file.
 
 ## Game version
@@ -17,7 +16,7 @@ as mods\2.4.2.2\. Made by
 
 ## Mod version
 
-0.1.3
+0.1.4
 
 ## Cover image
 
@@ -53,7 +52,7 @@ In the Garage the panel is a dark box; in battle it is see-through with a thin f
 
 SETTINGS
 
-From Mod Menu (included) or your modpack's settings menu: turn the panel on or off, choose which bush rows to show, hide your tank's own values, and set the enemy's minimum view range.
+Choose which bush rows to show, hide your tank's own values, and set the enemy's minimum view range. With Aslain's Mod Menu (most modpacks have it) the settings are there, with an on/off switch. Without it, click the gear at the top right of the panel in the Garage.
 
 CALCULATIONS
 
@@ -70,30 +69,32 @@ In game: AngryMegalodon (EU).
 ## Installation
 
 <!-- field: installation, limit 1000 -->
-INCLUDED
-OpenWG GameFace 1.2.2, which the panel needs, and Mod Menu 2.1.22 by Aslain, for its settings window. Modpacks often have them already; the ZIP puts the same files in the same place.
-
-NO OTHER MODS, OR NOT SURE
 1. Close World of Tanks.
 2. Extract the ZIP into your game folder, for example C:\Games\World_of_Tanks_EU\. Let it replace files if it asks.
-3. Start the game. Settings: the Mod Menu button in the Garage, left of the statistics button.
+3. Start the game.
 
-ALREADY HAVE A MODPACK
-Copy only wot-camo-panel_0.1.3.wotmod from the ZIP into mods\<version>\. If the panel does not show, extract the whole ZIP as above.
+This works with or without a modpack. The ZIP holds the panel and OpenWG GameFace 1.2.2, which the panel needs; most modpacks have GameFace already, and the ZIP puts the same file in the same place.
+
+Settings: in Mod Menu if you have it, otherwise the gear on the panel in the Garage.
 
 GOOD TO KNOW
-- Keep one copy of each mod: delete older Mod Menu or GameFace versions, or the game loads both.
+- Keep one copy of GameFace: if mods\<version>\ has two net.openwg.gameface_*.wotmod files, delete the older one.
 - To update: delete the old wot-camo-panel_*.wotmod first.
+- A modpack installer may clear the mods folder: extract the ZIP again afterwards.
 - After a game update, move the mods to the new mods\<version>\ folder.
 
 ## Current version changes
 
 <!-- field: changes -->
-Works on its own: the ZIP now also includes Mod Menu by Aslain, so the settings window works without a modpack. The on/off switch in the settings window now hides the panel. Without Mod Menu, the panel has its own row in the Modifications list that opens its settings.
+Settings without a modpack: if you don't have Aslain's Mod Menu, click the gear at the top right of the panel in the Garage to pick the bush rows, hide your tank's values and set the minimum enemy view range. With Mod Menu, the settings and the on/off switch are there as before. Mod Menu is no longer included, so a modpack's newer Mod Menu never clashes with this mod.
 
 ## Changelogs for the previous versions
 
 Click "Add changelogs" once per version.
+
+Version 0.1.3
+
+Works on its own: the ZIP included Mod Menu by Aslain, so the settings window worked without a modpack. The on/off switch in the settings window now hides the panel.
 
 Version 0.1.2
 
@@ -126,4 +127,4 @@ Leave empty (you are the author).
 ## Information for moderators
 
 <!-- field: moderators, limit 1000 -->
-Shows spotting ranges and the unspotted kill range for the player's own tank only, from values the garage already shows (VehicleParams). Nothing about enemies, no network calls, no data sent anywhere. The ZIP bundles the unchanged official OpenWG GameFace 1.2.2 (MIT, gitlab.com/openwg/wot.gameface, licence included), which provides gf_mod_inject and the model.js helper both panels use, and the unchanged official Mod Menu 2.1.22 by Aslain (github.com/Aslain/modmenu, whose README allows passing it on unchanged; terms included) for the settings window. Garage: injected into the garage page with gf_mod_inject. Battle: a small GameFace window. Settings through the ModsSettings API (Mod Menu, or izeberg's window). Saves its settings and camo values in mods\configs\wot-camo-panel\. The Garage and battle panel code is adapted from 14th_ua's MoE Calculator under its terms (credit with a link). Full source: https://github.com/AymanEG/wot-camo-mod
+Shows spotting ranges and the unspotted kill range for the player's own tank only, from values the garage already shows (VehicleParams). Nothing about enemies, no network calls, no data sent anywhere. The ZIP bundles the unchanged official OpenWG GameFace 1.2.2 (MIT, gitlab.com/openwg/wot.gameface, licence included), which provides gf_mod_inject and the model.js helper both panels use. Garage: injected into the garage page with gf_mod_inject. Battle: a small GameFace window. Settings: through Aslain's Mod Menu (ModsSettings API) when it is installed; otherwise a small settings view inside the garage panel (gear button). Mod Menu is not bundled. Saves its settings and camo values in mods\configs\wot-camo-panel\. The Garage and battle panel code is adapted from 14th_ua's MoE Calculator under its terms (credit with a link). Full source: https://github.com/AymanEG/wot-camo-mod
