@@ -26,52 +26,29 @@ crew and equipment, and on the bushes and ground between you.
 
 ## Install
 
-Download from the
-[latest release](https://github.com/AymanEG/wot-camo-mod/releases/latest)
-(under "Assets") or from its [WGMods page](https://wgmods.net/8396/), then
-follow **A** or **B**. Close the game first either way.
+1. Download `wot-camo-panel_<version>.zip` from the
+   [latest release](https://github.com/AymanEG/wot-camo-mod/releases/latest)
+   (under "Assets") or from its [WGMods page](https://wgmods.net/8396/).
+2. Close the game.
+3. Extract the ZIP into your game folder. Let it replace files if it asks.
+   To find your game folder: in the Game Center, click the gear next to
+   Play, then "Show in folder". It is usually `C:\Games\World_of_Tanks_EU\`.
+4. Start the game. The panel shows in the garage and in battle.
 
-To find your game folder: in the Game Center, click the gear next to Play,
-then "Show in folder". It is usually `C:\Games\World_of_Tanks_EU\`.
-
-### A. No other mods, or you're not sure
-
-1. Download `wot-camo-panel_<version>.zip`.
-2. Extract it into your game folder. Let it replace files if it asks.
-3. Start the game. The panel shows in the garage and in battle; its
-   settings are behind the Mod Menu button in the garage, left of the
-   statistics button.
-
-The ZIP holds the panel plus the two mods it uses: **OpenWG GameFace**,
-which it needs to show, and **Mod Menu** by Aslain, for its settings. If you
-already have them, the ZIP puts the same files in the same place, so this
-way is safe with a modpack too.
-
-### B. You already have a modpack (Aslain's or another)
-
-Most modpacks already include GameFace and a settings menu, so the panel
-alone is enough:
-
-1. Download `wot-camo-panel_<version>.wotmod`.
-2. Put it in `mods\<game version>\` in your game folder (the folder with
-   your other `.wotmod` files).
-3. Start the game. If the panel does not show, your pack lacks GameFace:
-   use **A** instead.
-
-Its settings show in whichever settings menu your pack has (Mod Menu or
-the older Mods settings window).
+This works the same with or without other mods or a modpack. The ZIP holds
+the panel and **OpenWG GameFace**, which it needs to show; modpacks often
+have GameFace already, and the ZIP puts the same file in the same place.
 
 **Good to know**
 
-- Only one copy of each mod: if `mods\<game version>\` ends up with two
-  versions of Mod Menu (`aslain.modmenu_*.wotmod`) or `net.openwg\` with
-  two of GameFace (`net.openwg.gameface_*.wotmod`), delete the older one.
-  The game loads both otherwise.
+- Only one copy of each mod: if `mods\<game version>\net.openwg\` ends up
+  with two versions of GameFace (`net.openwg.gameface_*.wotmod`), delete the
+  older one. The game loads both otherwise.
 - Reinstalling or updating a modpack may clear the mods folder. If the
   panel is gone afterwards, install it again.
-- **To update:** delete the old `wot-camo-panel_*.wotmod`, then install the
-  new one the same way. After a game update, mods go in the new version
-  folder in `mods`.
+- **To update:** delete the old `wot-camo-panel_*.wotmod` from
+  `mods\<game version>\`, then extract the new ZIP. After a game update,
+  mods go in the new version folder in `mods`.
 - **To remove:** delete `wot-camo-panel_*.wotmod` from `mods\<game version>\`.
 
 ## Use it
@@ -87,11 +64,18 @@ the older Mods settings window).
 
 ## Settings
 
-In the garage, open the mod settings menu (Aslain's mod menu) and pick
-**WoT Camo Panel**. You can choose which bush rows to show, hide your tank's
-own values, and set the enemy's minimum view range (470 m by default).
+You can choose which bush rows to show, hide your tank's own values, and
+set the enemy's minimum view range (470 m by default).
 
-![The settings screen](docs/images/settings.png)
+- **With Aslain's Mod Menu** (most modpacks have it): open it in the garage
+  and pick **WoT Camo Panel**. There you can also switch the panel off.
+
+  ![The settings in Mod Menu](docs/images/settings.png)
+
+- **Without it:** click the gear at the top right of the panel in the
+  garage. Changes save straight away; click the gear again to go back.
+
+  ![The settings behind the gear](docs/images/settings-builtin.png)
 
 ## Contact and support
 
@@ -116,9 +100,9 @@ enemies.
 - The garage and battle panel code is adapted from
   [14th_ua's MoE Calculator](https://github.com/drizzer14/moe-calculator).
 - The download includes [OpenWG GameFace](https://gitlab.com/openwg/wot.gameface)
-  by Andrii Andruschyshyn (MIT licence), which the panel runs on, and
-  [Mod Menu](https://github.com/Aslain/modmenu) by Aslain for the settings
-  window (shared unchanged, as its README allows).
+  by Andrii Andruschyshyn (MIT licence), which the panel runs on.
+- The settings show in [Mod Menu](https://github.com/Aslain/modmenu) by
+  Aslain when it is installed.
 
 ## License
 

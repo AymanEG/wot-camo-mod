@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Design preview of the built-in settings view (shown when Mod Menu is not
+  installed): the REAL panel markup (render.js), CSS and game fonts over a
+  garage screenshot, set up the way camoGarage.js does it.
+  ?open=1 shows the settings open; otherwise the panel with its gear.
+  ?zoom=1 enlarges the panel 2.5x.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../src/res/gui/gameface/mods/wot-camo-panel/camoPanel/camoPanel.css">
+<style>
+  @font-face { font-family: 'Warhelios'; font-weight: normal; src: url('fonts/Warhelios-Regular.ttf'); }
+  @font-face { font-family: 'Warhelios'; font-weight: bold; src: url('fonts/Warhelios-Bold.ttf'); }
+  @font-face { font-family: 'PFDINMax'; src: url('fonts/PFDINMax-CompressedBold.ttf'); }
+  html { font-size: 1px; }
+  html, body { margin: 0; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1920px; height: 1080px; transform-origin: 0 0;
+    background: url("file:///C:/Games/World_of_Tanks_EU/screenshots/shot_029.jpg") 0 0 / 1920px 1080px; }
+  /* Cover the panel that is in the screenshot. */
+  #cover { position: absolute; left: 1118px; top: 272px; width: 200px; height: 215px;
+    background: url("file:///C:/Games/World_of_Tanks_EU/screenshots/shot_029.jpg") -1350px -272px / 1920px 1080px; filter: blur(3px); }
+  #wcp-garage { position: absolute; left: 1122px; top: 277px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cover"></div>
+  <div id="wcp-garage" class="wcp"></div>
+</div>
+<script type="module">
+  import { PANEL_HTML, SETTINGS_HTML, render } from "../src/res/gui/gameface/mods/wot-camo-panel/camoPanel/render.js";
+  const open = location.search.indexOf("open=1") >= 0;
+  const root = document.getElementById("wcp-garage");
+  const SAMPLE = { name: "Imbattable", camoStill: 5.99, camoMoving: 3.99, viewRange: 466,
+    enemyViewRange: 470, shellSpeed: [1100, 1400, 1100],
+    spotStill: [445, 361, 277, 176], spotMoving: [445, 371, 287, 187], kill: [178, 228, 178], killShell: null,
+    showCover: [true, true, false, true] };
+  const SETTINGS = { showOpen: true, show25: true, show50: false, show80: true, showTankValues: true,
+    minViewRange: 470, viewRange: [300, 600, 5] };
+  root.innerHTML = PANEL_HTML;
+  const box = document.createElement("div");
+  box.className = "wcp-settings";
+  box.innerHTML = SETTINGS_HTML;
+  root.appendChild(box);
+  root.classList.add("wcp-has-settings");
+  render(root, SAMPLE);
+  if (open) {
+    const head = root.querySelector(".wcp-header");
+    for (const child of root.children) if (child !== head && child !== box) child.style.display = "none";
+    root.classList.add("wcp-settings-open");
+    for (const opt of root.querySelectorAll(".wcp-settings .wcp-opt"))
+      if (SETTINGS[opt.getAttribute("data-name")]) opt.classList.add("wcp-on");
+    root.querySelector("#wcp-min-view").textContent = String(SETTINGS.minViewRange);
+  }
+  if (location.search.indexOf("zoom=1") >= 0) {
+    document.getElementById("stage").style.transform = "scale(2.5) translate(-1060px, -240px)";
+  }
+</script>
+</body>
+</html>

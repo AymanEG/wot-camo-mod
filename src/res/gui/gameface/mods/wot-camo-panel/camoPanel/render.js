@@ -15,6 +15,9 @@
 //
 // FRAME_HTML and the divider are drawn in battle only (camoBattle.css); the
 // garage look hides them (camoPanel.css).
+//
+// The gear and the "Settings" title belong to the built-in settings view,
+// which only the garage shows, and only without Mod Menu (camoGarage.js).
 
 const FRAME_HTML =
     '<div class="wcp-battle-only wcp-glow"></div>' +
@@ -33,7 +36,11 @@ export const PANEL_HTML =
     FRAME_HTML +
     '<div class="wcp-row wcp-header">' +
     '  <span id="wcp-name"></span>' +
-    '  <span id="wcp-assumption" class="wcp-label wcp-small"></span>' +
+    '  <span id="wcp-settings-title">Settings</span>' +
+    '  <span class="wcp-right">' +
+    '    <span id="wcp-assumption" class="wcp-label wcp-small"></span>' +
+    '    <span id="wcp-gear" class="wcp-gear"></span>' +
+    '  </span>' +
     '</div>' +
     '<div id="wcp-spot-head" class="wcp-row wcp-t wcp-colhead">' +
     '  <span class="wcp-lab wcp-label wcp-small">Spotted at</span>' +
@@ -61,6 +68,24 @@ export const PANEL_HTML =
     '    <span id="wcp-speed-label" class="wcp-label">Shells, m/s</span><span id="wcp-shell-speed" class="wcp-input"></span>' +
     '  </div>' +
     '</div>';
+
+function optHtml(name, label) {
+    return '<div class="wcp-opt" data-name="' + name + '">' +
+        '<span class="wcp-box"><span class="wcp-tick"></span></span>' + label + '</div>';
+}
+
+// The built-in settings view (camoGarage.js shows it from the gear).
+export const SETTINGS_HTML =
+    '<div class="wcp-sec">Spotting rows</div>' +
+    '<div class="wcp-pair">' + optHtml("showOpen", "Open") + optHtml("show25", "25% bush") + '</div>' +
+    '<div class="wcp-pair">' + optHtml("show50", "50% bush") + optHtml("show80", "80% bush") + '</div>' +
+    '<div class="wcp-sec">Panel</div>' +
+    optHtml("showTankValues", "Tank values") +
+    '<div class="wcp-step"><span>Min. enemy view</span><span class="wcp-stepper">' +
+    '<span class="wcp-btn" data-step="-1"><span class="wcp-minus"></span></span><span id="wcp-min-view" class="wcp-val"></span>' +
+    '<span class="wcp-btn" data-step="1">+</span></span></div>' +
+    '<div class="wcp-hint">Saved straight away. Ctrl + drag moves the panel. ' +
+    'With Mod Menu installed, the settings are there instead.</div>';
 
 function missing(value) {
     return value === null || value === undefined || !isFinite(Number(value));

@@ -146,3 +146,162 @@
 .wcp .wcp-inputs .wcp-input + .wcp-label {
     margin-left: 10rem;
 }
+
+/* Header right side: the enemy the ranges assume, then the gear. */
+.wcp .wcp-right {
+    display: flex;
+    align-items: center;
+}
+
+/* ---- Built-in settings view (garage only, when Mod Menu is not installed).
+   camoGarage.js adds wcp-has-settings (shows the gear) and, while open,
+   wcp-settings-open (the settings replace the numbers). Built from plain
+   elements: no pseudo-elements, no flex-wrap, flex instead of text-align. */
+.wcp .wcp-gear,
+.wcp #wcp-settings-title,
+.wcp .wcp-settings {
+    display: none;
+}
+
+.wcp.wcp-has-settings .wcp-gear {
+    display: flex;
+    width: 12rem;
+    height: 12rem;
+    margin-left: 7rem;
+    background-image: url("gear.png");
+    background-size: 12rem 12rem;
+    background-repeat: no-repeat;
+}
+
+.wcp.wcp-settings-open .wcp-gear {
+    background-image: url("gear-on.png");
+}
+
+.wcp.wcp-settings-open #wcp-name,
+.wcp.wcp-settings-open #wcp-assumption {
+    display: none;
+}
+
+.wcp.wcp-settings-open #wcp-settings-title {
+    display: flex;
+    font-size: 14rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.wcp.wcp-settings-open .wcp-settings {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+}
+
+.wcp .wcp-settings .wcp-sec {
+    font-size: 11rem;
+    color: #8c8c8c;
+    line-height: 16rem;
+    margin-top: 2rem;
+}
+
+.wcp .wcp-settings .wcp-pair {
+    display: flex;
+}
+
+.wcp .wcp-settings .wcp-pair .wcp-opt {
+    width: 85rem;
+}
+
+.wcp .wcp-settings .wcp-opt {
+    display: flex;
+    align-items: center;
+    line-height: 21rem;
+    font-size: 13rem;
+    color: #e6e6e6;
+}
+
+.wcp .wcp-settings .wcp-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 11rem;
+    height: 11rem;
+    margin-right: 7rem;
+    border: 1rem solid #8c8c8c;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.wcp .wcp-settings .wcp-opt.wcp-on .wcp-box {
+    border-color: #ffc364;
+    background-color: #ffc364;
+}
+
+/* The tick: two sides of a small box, turned 45 degrees. */
+.wcp .wcp-settings .wcp-tick {
+    display: none;
+    width: 3rem;
+    height: 6rem;
+    margin-top: -2rem;
+    border-right: 2rem solid #1a1a1a;
+    border-bottom: 2rem solid #1a1a1a;
+    transform: rotate(45deg);
+}
+
+.wcp .wcp-settings .wcp-opt.wcp-on .wcp-tick {
+    display: flex;
+}
+
+.wcp .wcp-settings .wcp-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    line-height: 22rem;
+    font-size: 13rem;
+    color: #e6e6e6;
+}
+
+.wcp .wcp-settings .wcp-stepper {
+    display: flex;
+    align-items: center;
+}
+
+.wcp .wcp-settings .wcp-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 17rem;
+    height: 17rem;
+    font-size: 13rem;
+    color: #e6e6e6;
+    border: 1rem solid rgba(255, 255, 255, 0.25);
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+.wcp .wcp-settings .wcp-btn:hover,
+.wcp .wcp-settings .wcp-opt:hover {
+    color: #ffffff;
+}
+
+/* Drawn: the game font has no minus sign. */
+.wcp .wcp-settings .wcp-minus {
+    width: 7rem;
+    height: 2rem;
+    background-color: #e6e6e6;
+}
+
+.wcp .wcp-settings .wcp-val {
+    display: flex;
+    justify-content: center;
+    width: 34rem;
+    font-family: "PFDINMax";
+    font-size: 15rem;
+    color: #ffffff;
+}
+
+.wcp .wcp-settings .wcp-hint {
+    margin: 6rem -10rem 0 -10rem;
+    padding: 4rem 10rem 5rem 10rem;
+    background-color: rgba(0, 0, 0, 0.32);
+    font-size: 11rem;
+    color: #9a9a9a;
+    line-height: 14rem;
+    white-space: normal;
+}

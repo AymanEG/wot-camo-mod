@@ -4,8 +4,7 @@
     tools\\python27\\python.exe build.py            build dist/<id>_<version>.wotmod
     tools\\python27\\python.exe build.py --install  build, then copy into the game
     tools\\python27\\python.exe build.py --package  also dist/<id>_<version>.zip, the
-        download for players: the mod plus OpenWG GameFace and Aslain's
-        Mod Menu (third_party/)
+        download for players: the mod plus OpenWG GameFace (third_party/)
 
 The game folder is C:\\Games\\World_of_Tanks_EU unless the WOT_GAME
 environment variable names another one.
@@ -35,7 +34,6 @@ FIXED_DATE = (1980, 1, 1, 0, 0, 0)
 # file in the same place.
 BUNDLED = [
     ('openwg-gameface', 'net.openwg.gameface_1.2.2.wotmod', 'LICENSE', 'net.openwg/'),
-    ('aslain-modmenu', 'aslain.modmenu_2.1.22.wotmod', 'TERMS.txt', ''),
 ]
 
 

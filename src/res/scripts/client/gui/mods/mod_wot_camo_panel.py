@@ -63,6 +63,8 @@ GARAGE = 'garage'
 CONFIG_DIR = os.path.join('mods', 'configs', 'wot-camo-panel')
 CACHE_FILE = os.path.join(CONFIG_DIR, 'camo_cache.json')
 POSITIONS_FILE = os.path.join(CONFIG_DIR, 'positions.json')
+# The built-in settings (used when Mod Menu is not installed).
+SETTINGS_FILE = os.path.join(CONFIG_DIR, 'settings.json')
 
 # Default positions as (x, y) fractions of the free space (0 = left or top,
 # 1 = right or bottom), used until you drag the panel. The garage panel is no
@@ -127,8 +129,10 @@ def _saved_positions():
 
 # ---------------------------------------------------------------- settings
 
-# Mod settings screen in the garage (ModsSettingsAPI: Aslain's bridge first,
-# izeberg's API as fallback). Settings: the minimum enemy view range, which
+# Settings live in Aslain's Mod Menu when it is installed (most modpacks
+# have it). Without it the garage panel has a gear that opens a small built-in
+# settings view (camoGarage.js), saved in SETTINGS_FILE. izeberg's older Flash
+# window is not used: it cannot wrap the explanation text. Settings: the minimum enemy view range, which
 # cover rows the spotting table shows (open, 25%, 50%, 80% bush), and whether
 # the tank's own values are shown at the bottom. Everything shown by default.
 # The screen also explains the rule behind the numbers and how to move the
@@ -148,12 +152,54 @@ _settings_registered = False
 
 
 def _settings_api():
-    for module in ('gui.aslainMenu', 'gui.modsSettingsApi'):
-        try:
-            return __import__(module, fromlist=['g_modsSettingsApi']).g_modsSettingsApi
-        except Exception:
-            continue
-    return None
+    try:
+        return __import__('gui.aslainMenu', fromlist=['g_modsSettingsApi']).g_modsSettingsApi
+    except Exception:
+        return None
+
+
+# Built-in settings: what the gear view can change, with the stepper limits.
+BUILTIN_BOOLS = ['showTankValues'] + [n for n, _ in COVER_SETTINGS]
+MIN_VIEW_RANGE = (300, 600, 5)   # minimum, maximum, step
+_builtin = {'on': False, 'loaded': False}
+
+
+def _use_builtin_settings():
+    """No Mod Menu: switch to the built-in settings, loading the saved ones."""
+    _builtin['on'] = True
+    if _builtin['loaded']:
+        return
+    _builtin['loaded'] = True
+    saved = _read_json(SETTINGS_FILE)
+    _apply_settings(dict((k, saved[k]) for k in saved
+                         if k in BUILTIN_BOOLS or k == 'minViewRange'))
+
+
+def builtin_settings():
+    """The settings for the gear view, or None when Mod Menu holds them."""
+    if not _builtin['on']:
+        return None
+    values = dict((name, _settings[name]) for name in BUILTIN_BOOLS)
+    values['minViewRange'] = _settings['minViewRange']
+    values['viewRange'] = list(MIN_VIEW_RANGE)
+    return values
+
+
+def set_builtin_setting(name, value):
+    """A change from the gear view: apply, save, refresh. False if refused."""
+    if not _builtin['on']:
+        return False
+    if name in BUILTIN_BOOLS:
+        _settings[name] = bool(value)
+    elif name == 'minViewRange':
+        low, high, step = MIN_VIEW_RANGE
+        _settings[name] = int(min(max(int(round(float(value) / step)) * step, low), high))
+    else:
+        return False
+    data = dict((k, _settings[k]) for k in BUILTIN_BOOLS)
+    data['minViewRange'] = _settings['minViewRange']
+    _write_json(SETTINGS_FILE, data)
+    return True
 
 
 def _settings_template():
@@ -244,7 +290,9 @@ def register_settings():
         return
     api = _settings_api()
     if api is None:
+        _use_builtin_settings()
         return
+    _builtin['on'] = False
     try:
         template = _settings_template()
         saved = api.getModSettings(SETTINGS_LINKAGE, template)
@@ -254,46 +302,6 @@ def register_settings():
         else:
             _apply_settings(api.setModTemplate(SETTINGS_LINKAGE, template, _on_settings_changed))
         _settings_registered = True
-    except Exception:
-        LOG_CURRENT_EXCEPTION()
-    _add_to_mods_list()
-
-
-# Our own row in the garage's Modifications list (ModsList API), like other
-# mods have; clicking it opens the ModsSettings window. Without ModsList API
-# or izeberg's window there is no row, and none with Aslain's Mod Menu, which
-# holds the settings there instead.
-MODS_LIST_ID = 'wot_camo_panel'
-MODS_LIST_ICON = 'gui/maps/icons/wot-camo-panel/icon.png'
-
-
-def _open_settings_window():
-    try:
-        from gui.modsSettingsApi import g_modsSettingsApi
-        from gui.modsSettingsApi.view import loadView
-        loadView(g_modsSettingsApi)
-    except Exception:
-        LOG_CURRENT_EXCEPTION()
-
-
-def _add_to_mods_list():
-    try:
-        __import__('gui.aslainMenu')
-        return
-    except Exception:
-        pass
-    try:
-        from gui.modsListApi import g_modsListApi
-        import gui.modsSettingsApi.view  # noqa: F401, the window we open
-    except Exception:
-        return
-    try:
-        g_modsListApi.addModification(
-            id=MODS_LIST_ID, name='WoT Camo Panel',
-            description='Spotting ranges and unspotted kill range for your tank. '
-                        'Click to open its settings.',
-            icon=MODS_LIST_ICON, enabled=True, login=False, lobby=True,
-            callback=_open_settings_window)
     except Exception:
         LOG_CURRENT_EXCEPTION()
 
@@ -669,9 +677,10 @@ _garage = {
 
 class CamoGarageModel(ViewModel):
     """Our model on the garage sub-view: 'data' (JSON for camoGarage.js),
-    'rev' (push counter) and the 'setPosition' command."""
+    'rev' (push counter), and the commands 'setPosition' (after a Ctrl + drag)
+    and 'setSetting' (from the built-in settings view)."""
 
-    def __init__(self, properties=2, commands=1):
+    def __init__(self, properties=2, commands=2):
         super(CamoGarageModel, self).__init__(properties=properties, commands=commands)
 
     def _initialize(self):
@@ -679,6 +688,7 @@ class CamoGarageModel(ViewModel):
         self._addStringProperty('data', '')
         self._addNumberProperty('rev', 0)
         self.setPosition = self._addCommand('setPosition')
+        self.setSetting = self._addCommand('setSetting')
 
     def setData(self, value):
         self._setString(0, value)
@@ -753,6 +763,21 @@ def _on_garage_set_position(*args):
         LOG_CURRENT_EXCEPTION()
 
 
+def _on_garage_set_setting(*args):
+    """The built-in settings view changed {name, value}."""
+    try:
+        a = args[0] if args else None
+        name = a.get('name') if a is not None and hasattr(a, 'get') else None
+        value = a.get('value') if a is not None and hasattr(a, 'get') else None
+        if name is None or value is None:
+            return
+        if set_builtin_setting(str(name), value):
+            garage_push()
+            _battle_panel.push()
+    except Exception:
+        LOG_CURRENT_EXCEPTION()
+
+
 def _garage_position():
     """(pos, legacy) for the JS: pos is [x, y, w, h] px once dragged here;
     legacy is the old window position (fractions of free space), from an
@@ -778,7 +803,7 @@ def garage_push():
         panel = garage_data() if visible else None
         pos, legacy = _garage_position()
         payload = {'visible': bool(visible and panel), 'panel': panel,
-                   'pos': pos, 'legacy': legacy}
+                   'pos': pos, 'legacy': legacy, 'settings': builtin_settings()}
         _garage['rev'] = (_garage['rev'] + 1) & 0x7fffffff
         with vm.transaction() as tx:
             tx.setRev(_garage['rev'])
@@ -806,6 +831,7 @@ def _garage_attach(name, host_vm):
             modules=[GARAGE_COUI + '/camoGarage.js'])
         vm = CamoGarageModel()
         vm.setPosition += _on_garage_set_position
+        vm.setSetting += _on_garage_set_setting
         host_vm._addViewModelProperty(GARAGE_PROP, vm)
         _garage.update(host=name, host_vm=host_vm, vm=vm)
         LOG_NOTE(MOD_TAG, 'garage panel injected into the %s' % name)
